@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal de Estudos PMBA • Soldado (2022, 2019, 2017)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            pm: {
+              bg: '#060d1a',
+              card: '#0c182c',
+              cardHover: '#11223d',
+              border: '#1d3254',
+              navy: '#0a1f3c',
+              gold: '#eab308',
+              goldSoft: '#facc15',
+              accent: '#38bdf8'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #060d1a;
+      color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tab-pane { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #060d1a; }
+    ::-webkit-scrollbar-thumb { background: #1d3254; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #2c4a7a; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER & PLACAR FIXO -->
+  <header class="bg-pm-navy/95 backdrop-blur-md border-b border-pm-border sticky top-0 z-40 shadow-xl">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-3 pb-2">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-400 via-yellow-500 to-amber-700 flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0 text-pm-bg">
+              <!-- Escudo PM -->
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm0 4.5l1.18 2.39 2.64.38-1.91 1.86.45 2.63L12 12.52 9.64 13.76l.45-2.63-1.91-1.86 2.64-.38L12 6.5z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-base sm:text-lg font-black tracking-tight text-white leading-none">PREPARATÓRIO PARA CONCURSO DA PMBA • SOLDADO</h1>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pm-gold/15 text-pm-goldSoft border border-pm-gold/30 uppercase tracking-wider">QPPM • SAEB/05/2022</span>
+              </div>
+              <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Banco Oficial: 2022 (FCC), 2019 (IBFC) e 2017 (IBFC) • Edital Verticalizado & Redação</p>
+            </div>
+          </div>
+
+          <button onclick="openResetModal()" class="lg:hidden text-xs bg-slate-800 hover:bg-rose-600/80 text-slate-300 hover:text-white px-2.5 py-1.5 rounded-lg border border-pm-border font-semibold transition">
+            Resetar
+          </button>
+        </div>
+
+        <!-- Placar Fixo -->
+        <div class="grid grid-cols-4 sm:flex sm:items-center gap-1.5 sm:gap-2.5 bg-pm-bg/80 border border-pm-border rounded-xl p-1.5 sm:p-2">
+          <div class="px-2 sm:px-3 py-1 rounded-lg bg-slate-800/70 border border-slate-700/60 text-center">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Resp.</div>
+            <div id="score-total" class="text-xs sm:text-base font-extrabold text-white">0/83</div>
+          </div>
+          <div class="px-2 sm:px-3 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-center">
+            <div class="text-[10px] uppercase tracking-wider text-emerald-400 font-bold">Acertos</div>
+            <div id="score-correct" class="text-xs sm:text-base font-extrabold text-emerald-400">0</div>
+          </div>
+          <div class="px-2 sm:px-3 py-1 rounded-lg bg-rose-500/10 border border-rose-500/30 text-center">
+            <div class="text-[10px] uppercase tracking-wider text-rose-400 font-bold">Erros</div>
+            <div id="score-wrong" class="text-xs sm:text-base font-extrabold text-rose-400">0</div>
+          </div>
+          <div class="px-2 sm:px-3 py-1 rounded-lg bg-sky-500/10 border border-sky-500/30 text-center">
+            <div class="text-[10px] uppercase tracking-wider text-sky-400 font-bold">Aproveit.</div>
+            <div id="score-accuracy" class="text-xs sm:text-base font-extrabold text-sky-400">0%</div>
+          </div>
+          <button onclick="openResetModal()" class="hidden lg:flex items-center gap-1.5 text-xs bg-slate-800 hover:bg-rose-600/90 text-slate-300 hover:text-white px-3 py-2 rounded-lg border border-pm-border font-semibold transition ml-1" title="Resetar progresso">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            Resetar
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de Progresso -->
+      <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden mt-2.5 flex">
+        <div id="bar-correct" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+        <div id="bar-wrong" class="bg-rose-500 h-full transition-all duration-300" style="width: 0%"></div>
+        <div id="bar-annulled" class="bg-amber-400 h-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- NAVEGAÇÃO POR ABAS -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2.5 pb-1" role="tablist">
+        <button onclick="switchTab('questoes')" id="tab-btn-questoes" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-pm-gold text-pm-bg shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+          Questões (<span id="nav-q-count">83</span>)
+        </button>
+
+        <button onclick="switchTab('erros')" id="tab-btn-erros" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/5">
+          <svg class="w-4 h-4 text-rose-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          Revisar Erros
+          <span id="badge-errors" class="px-1.5 py-0.5 text-[10px] rounded-full bg-rose-500 text-white font-black">0</span>
+        </button>
+
+        <button onclick="switchTab('edital')" id="tab-btn-edital" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/5">
+          <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Edital Verticalizado
+        </button>
+
+        <button onclick="switchTab('redacao')" id="tab-btn-redacao" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/5">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          Redação (9 Temas)
+        </button>
+
+        <button onclick="switchTab('guia')" id="tab-btn-guia" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/5">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Guia do Edital
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-6">
+
+    <!-- =================================================================== -->
+    <!-- ABA 1: QUESTÕES -->
+    <!-- =================================================================== -->
+    <section id="pane-questoes" class="tab-pane">
+      <!-- Painel de Filtros -->
+      <div class="bg-pm-card border border-pm-border rounded-2xl p-4 sm:p-5 mb-5 shadow-lg">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Prova / Ano</label>
+            <select id="filter-exam" onchange="applyFilters()" class="w-full rounded-xl border border-pm-border bg-pm-bg px-3 py-2.5 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-pm-gold">
+              <option value="ALL">Todas as Provas (83 questões)</option>
+              <option value="PMBA 2022 - FCC">PMBA 2022 - FCC (43q)</option>
+              <option value="PMBA 2019 - IBFC">PMBA 2019 - IBFC (22q)</option>
+              <option value="PMBA 2017 - IBFC">PMBA 2017 - IBFC (18q)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Disciplina</label>
+            <select id="filter-subject" onchange="applyFilters()" class="w-full rounded-xl border border-pm-border bg-pm-bg px-3 py-2.5 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-pm-gold">
+              <option value="ALL">Todas as 12 Disciplinas</option>
+              <option value="Língua Portuguesa">Língua Portuguesa</option>
+              <option value="Matemática/RLM">Matemática / RLM</option>
+              <option value="História">História do Brasil e da Bahia</option>
+              <option value="Geografia">Geografia do Brasil e da Bahia</option>
+              <option value="Atualidades">Atualidades</option>
+              <option value="Informática">Informática</option>
+              <option value="Dir. Constitucional">Direito Constitucional</option>
+              <option value="Direitos Humanos">Direitos Humanos</option>
+              <option value="Dir. Administrativo">Direito Administrativo</option>
+              <option value="Dir. Penal">Direito Penal</option>
+              <option value="Igualdade Racial e de Gênero">Igualdade Racial e de Gênero</option>
+              <option value="Dir. Penal Militar">Direito Penal Militar</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Status</label>
+            <select id="filter-status" onchange="applyFilters()" class="w-full rounded-xl border border-pm-border bg-pm-bg px-3 py-2.5 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-pm-gold">
+              <option value="ALL">Todas</option>
+              <option value="UNANSWERED">Não respondidas</option>
+              <option value="CORRECT">Acertos</option>
+              <option value="WRONG">Erros</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Modo de Visualização</label>
+            <div class="grid grid-cols-2 gap-1.5 bg-pm-bg p-1 rounded-xl border border-pm-border">
+              <button id="mode-list-btn" onclick="setViewMode('list')" class="py-1.5 px-2 rounded-lg text-xs font-bold bg-pm-gold text-pm-bg transition">Lista (10/pág)</button>
+              <button id="mode-focus-btn" onclick="setViewMode('focus')" class="py-1.5 px-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">Foco (1 por 1)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-3 pt-3 border-t border-pm-border/60 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+          <span>Mostrando <strong id="filtered-count" class="text-white">83</strong> questões</span>
+          <span class="flex items-center gap-3">
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span> T = Atribuída a todos</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-400"></span> * = Anulada</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Lista de Questões -->
+      <div id="questions-container" class="space-y-4"></div>
+
+      <!-- Paginação -->
+      <div id="pagination-bar" class="mt-6 flex flex-wrap items-center justify-between gap-3 bg-pm-card border border-pm-border rounded-2xl p-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 2: REVISAR ERROS -->
+    <!-- =================================================================== -->
+    <section id="pane-erros" class="tab-pane hidden space-y-6">
+      <div class="bg-gradient-to-r from-rose-950/90 via-pm-card to-pm-navy border border-rose-500/30 rounded-2xl p-5 sm:p-6 shadow-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-black text-white flex items-center gap-2">
+              <svg class="w-6 h-6 text-rose-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Caderno de Erros & Desempenho
+            </h2>
+            <p class="text-xs sm:text-sm text-rose-200/80 mt-1">Refaça as questões que você errou. Ao acertar novamente, ela sai automaticamente desta lista de revisão.</p>
+          </div>
+          <div class="bg-pm-bg/80 border border-rose-500/40 rounded-xl px-5 py-3 text-center shrink-0">
+            <div class="text-[10px] uppercase tracking-wider text-rose-300 font-bold">Erros Pendentes</div>
+            <div id="errors-count-hero" class="text-2xl font-black text-rose-400">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráfico de Barras por Disciplina -->
+      <div class="bg-pm-card border border-pm-border rounded-2xl p-5">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-pm-goldSoft mb-4">Desempenho por Disciplina (% de Acerto)</h3>
+        <div id="subject-chart-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+
+      <!-- Questões Erradas -->
+      <div id="errors-list-container" class="space-y-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 3: EDITAL VERTICALIZADO -->
+    <!-- =================================================================== -->
+    <section id="pane-edital" class="tab-pane hidden space-y-5">
+      <div class="bg-pm-card border border-pm-border rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30">SAEB/05/2022 • PMBA (FCC)</span>
+            <h2 class="text-xl font-black text-white mt-1.5">Edital Verticalizado Interativo</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Marque o seu progresso em cada tópico (Estudei, Rev. 24h, Rev. 7d e Rev. 30d). Tudo salvo automaticamente.</p>
+          </div>
+          <div class="bg-pm-bg border border-pm-border rounded-xl px-4 py-3 text-center shrink-0 min-w-[140px]">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Progresso Geral</div>
+            <div id="edital-pct" class="text-2xl font-black text-pm-gold">0%</div>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-pm-bg rounded-full overflow-hidden mt-4 border border-pm-border">
+          <div id="edital-progress-bar" class="bg-gradient-to-r from-sky-500 to-pm-gold h-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="edital-container" class="space-y-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 4: REDAÇÃO (9 TEMAS OFICIAIS) -->
+    <!-- =================================================================== -->
+    <section id="pane-redacao" class="tab-pane hidden space-y-6">
+      <div class="bg-gradient-to-r from-pm-navy to-amber-950/60 border border-pm-gold/30 rounded-2xl p-5 sm:p-6">
+        <span class="text-[10px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded bg-pm-gold/20 text-pm-goldSoft">Prova Discursiva • 100 Pontos</span>
+        <h2 class="text-xl sm:text-2xl font-black text-white mt-1.5">9 Temas Oficiais de Redação PMBA (2022, 2019 e 2017)</h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">Na prova, você escolhe <strong>1 tema entre 3</strong> para desenvolver um texto <strong>dissertativo-argumentativo</strong> de <strong>20 a 30 linhas</strong>.</p>
+      </div>
+
+      <!-- Checklist da Banca FCC -->
+      <div class="bg-pm-card border border-pm-border rounded-2xl p-5">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-pm-goldSoft mb-3">Critérios de Correção da Banca (Nota Mínima: 60/100)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-pm-bg border border-pm-border">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-bold text-white text-sm">1. Conteúdo</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">Até 40 pts</span>
+            </div>
+            <p class="text-slate-400 leading-relaxed">Perspectiva adotada, senso crítico, consistência dos argumentos, clareza e coerência no encadeamento das ideias sobre o tema.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-pm-bg border border-pm-border">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-bold text-white text-sm">2. Estrutura</span>
+              <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold">Até 30 pts</span>
+            </div>
+            <p class="text-slate-400 leading-relaxed">Respeito ao gênero dissertativo-argumentativo (introdução, desenvolvimento e conclusão), progressão textual e coesão entre parágrafos.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-pm-bg border border-pm-border">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-bold text-white text-sm">3. Expressão</span>
+              <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">Até 30 pts</span>
+            </div>
+            <p class="text-slate-400 leading-relaxed">Domínio da norma culta formal: sintaxe, concordância, regência, pontuação, pronomes, crase, ortografia (Novo Acordo) e acentuação.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Os 9 Temas -->
+      <div id="redacao-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 5: GUIA DO EDITAL -->
+    <!-- =================================================================== -->
+    <section id="pane-guia" class="tab-pane hidden space-y-5">
+      <div class="bg-pm-card border border-pm-border rounded-2xl p-5 sm:p-6">
+        <span class="text-[10px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Resumo Oficial • SAEB/05/2022</span>
+        <h2 class="text-xl sm:text-2xl font-black text-white mt-1.5">Guia Rápido do Concurso Soldado PMBA</h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">Principais regras, requisitos de ingresso, estrutura de prova e distribuição das 2.000 vagas da PMBA.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Requisitos -->
+        <div class="bg-pm-card border border-pm-border rounded-2xl p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-pm-goldSoft border-b border-pm-border pb-2">Requisitos para Ingresso (CFSD)</h3>
+          <ul class="text-sm text-slate-300 space-y-2 list-disc pl-5">
+            <li><strong class="text-white">Escolaridade:</strong> Ensino Médio completo (ou técnico de nível médio) reconhecido pelo MEC.</li>
+            <li><strong class="text-white">Idade:</strong> Mínimo de <strong class="text-pm-goldSoft">18 anos</strong> e máximo de <strong class="text-pm-goldSoft">30 anos</strong> completos (até 30 anos, 11 meses e 29 dias no último dia de inscrição).</li>
+            <li><strong class="text-white">Estatura mínima:</strong> <strong class="text-pm-goldSoft">1,60 m</strong> (masculino) e <strong class="text-pm-goldSoft">1,55 m</strong> (feminino).</li>
+            <li><strong class="text-white">CNH:</strong> Carteira Nacional de Habilitação válida, categoria <strong class="text-pm-goldSoft">B</strong>.</li>
+            <li><strong class="text-white">Nacionalidade:</strong> Brasileira (ou portuguesa amparada pelo estatuto de igualdade).</li>
+            <li><strong class="text-white">Idoneidade:</strong> Aptidão física/mental, exames médicos, TAF, psicológico e investigação social.</li>
+          </ul>
+        </div>
+
+        <!-- Estrutura da Prova -->
+        <div class="bg-pm-card border border-pm-border rounded-2xl p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-pm-goldSoft border-b border-pm-border pb-2">Estrutura, Notas e Duração</h3>
+          <ul class="text-sm text-slate-300 space-y-2 list-disc pl-5">
+            <li><strong class="text-white">Duração total:</strong> <strong class="text-sky-400">4 horas e 30 minutos</strong> (Objetiva + Redação no mesmo turno).</li>
+            <li><strong class="text-white">Prova Objetiva (1ª Etapa):</strong> 80 questões de múltipla escolha (A a E) — 50 de Conhecimentos Gerais + 30 de Específicos. Cada questão vale <strong>1,25 ponto</strong> (total: 100 pts).</li>
+            <li><strong class="text-white">Nota mínima Objetiva:</strong> <strong class="text-emerald-400">60,00 / 100,00 pontos</strong> (48 acertos).</li>
+            <li><strong class="text-white">Redação (2ª Etapa):</strong> 1 tema entre 3, de 20 a 30 linhas. Corrigidas até <strong>3× o número de vagas</strong> por região/sexo. Nota mínima: <strong class="text-emerald-400">60,00 / 100,00 pontos</strong>.</li>
+            <li><strong class="text-white">Remuneração Soldado:</strong> R$ 4.012,11 (soldo + GAPM III + vantagens). Aluno Soldado: 1 salário mínimo (bolsa).</li>
+            <li><strong class="text-white">Carga Horária:</strong> 40 horas semanais. Estabilidade após 3 anos de efetivo exercício.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Distribuição de Vagas -->
+      <div class="bg-pm-card border border-pm-border rounded-2xl p-5 overflow-x-auto">
+        <h3 class="text-base font-extrabold text-pm-goldSoft mb-3">Distribuição das 2.000 Vagas PMBA (por Região)</h3>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <thead>
+            <tr class="bg-pm-navy text-slate-200 border-b border-pm-border">
+              <th class="p-3">Região / Sede</th>
+              <th class="p-3 text-center">Ampla Masc.</th>
+              <th class="p-3 text-center">Ampla Fem.</th>
+              <th class="p-3 text-center">Negros Masc.</th>
+              <th class="p-3 text-center">Negros Fem.</th>
+              <th class="p-3 text-center text-pm-goldSoft">Total</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-pm-border/60 text-slate-300">
+            <tr class="hover:bg-white/5"><td class="p-3 font-semibold text-white">01 - Salvador e RMS</td><td class="p-3 text-center">708</td><td class="p-3 text-center">120</td><td class="p-3 text-center">304</td><td class="p-3 text-center">52</td><td class="p-3 text-center font-bold text-pm-goldSoft">1.184</td></tr>
+            <tr class="hover:bg-white/5"><td class="p-3">02 - Feira de Santana</td><td class="p-3 text-center">60</td><td class="p-3 text-center">11</td><td class="p-3 text-center">26</td><td class="p-3 text-center">5</td><td class="p-3 text-center font-bold">102</td></tr>
+            <tr class="hover:bg-white/5"><td class="p-3">03 - Alagoinhas</td><td class="p-3 text-center">60</td><td class="p-3 text-center">11</td><td class="p-3 text-center">26</td><td class="p-3 text-center">5</td><td class="p-3 text-center font-bold">102</td></tr>
+            <tr class="hover:bg-white/5"><td class="p-3">04 - Itaberaba</td><td class="p-3 text-center">60</td><td class="p-3 text-center">11</td><td class="p-3 text-center">26</td><td class="p-3 text-center">5</td><td class="p-3 text-center font-bold">102</td></tr>
+            <tr class="hover:bg-white/5"><td class="p-3">05 - Ilhéus</td><td class="p-3 text-center">60</td><td class="p-3 text-center">11</td><td class="p-3 text-center">26</td><td class="p-3 text-center">5</td><td class="p-3 text-center font-bold">102</td></tr>
+            <tr class="hover:bg-white/5"><td class="p-3">06 - Juazeiro</td><td class="p-3 text-center">60</td><td class="p-3 text-center">11</td><td class="p-3 text-center">26</td><td class="p-3 text-center">5</td><td class="p-3 text-center font-bold">102</td></tr>
+            <tr class="hover:bg-white/5"><td class="p-3">07 - Vitória da Conquista</td><td class="p-3 text-center">60</td><td class="p-3 text-center">11</td><td class="p-3 text-center">26</td><td class="p-3 text-center">5</td><td class="p-3 text-center font-bold">102</td></tr>
+            <tr class="hover:bg-white/5"><td class="p-3">08 - Teixeira de Freitas</td><td class="p-3 text-center">60</td><td class="p-3 text-center">11</td><td class="p-3 text-center">26</td><td class="p-3 text-center">5</td><td class="p-3 text-center font-bold">102</td></tr>
+            <tr class="hover:bg-white/5"><td class="p-3">09 - Barreiras</td><td class="p-3 text-center">60</td><td class="p-3 text-center">11</td><td class="p-3 text-center">26</td><td class="p-3 text-center">5</td><td class="p-3 text-center font-bold">102</td></tr>
+            <tr class="bg-pm-navy/80 font-extrabold text-white"><td class="p-3">TOTAL GERAL</td><td class="p-3 text-center">1.188</td><td class="p-3 text-center">208</td><td class="p-3 text-center">512</td><td class="p-3 text-center">92</td><td class="p-3 text-center text-pm-goldSoft">2.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL CONFIRMAÇÃO RESET -->
+  <div id="reset-modal" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-pm-card border border-pm-border rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <h3 class="text-lg font-extrabold text-white">Resetar progresso das questões?</h3>
+      <p class="text-sm text-slate-400 mt-1.5">Isso apagará todas as suas respostas, acertos e erros do banco de questões (o Edital Verticalizado não será apagado). Deseja continuar?</p>
+      <div class="mt-6 flex items-center justify-end gap-3">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-300 bg-slate-800 hover:bg-slate-700 transition">Cancelar</button>
+        <button onclick="confirmReset()" class="px-4 py-2 rounded-xl text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 transition">Sim, resetar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-pm-navy/60 border-t border-pm-border py-4 px-4 text-center text-xs text-slate-500">
+    Portal de Estudos PMBA • Soldado (Provas 2022 FCC, 2019 IBFC, 2017 IBFC) • Progresso salvo localmente no navegador.
+  </footer>
+
+  <!-- =================================================================== -->
+  <!-- JAVASCRIPT -->
+  <!-- =================================================================== -->
+  <script>
+    const QUESTIONS = [
+      // ===================== PMBA 2022 (FCC) - 43 QUESTÕES =====================
+      {
+        id: '2022-01', exam: 'PMBA 2022 - FCC', num: 'Q01', subject: 'Língua Portuguesa',
+        q: 'Na crônica "O importuno", de Carlos Drummond de Andrade, o chefe da seção acusa o homem que foi à repartição em busca de um documento de ser:',
+        options: { A: 'preguiçoso.', B: 'egoísta.', C: 'contraditório.', D: 'resignado.', E: 'rancoroso.' },
+        answer: 'B',
+        comment: 'No 11º parágrafo, o chefe afirma que o homem está indiferente e preocupado com "uma coisinha individual, insignificante, em face dos interesses da pátria!", acusando-o de egoísmo.'
+      },
+      {
+        id: '2022-02', exam: 'PMBA 2022 - FCC', num: 'Q02', subject: 'Língua Portuguesa',
+        q: 'O cronista expressa uma retificação no seguinte trecho:',
+        options: {
+          A: 'O servente sobe na cadeira e comanda o coro: (23º parágrafo)',
+          B: '— Muito bem! Muito bem! — funcionários batiam palmas. (12º parágrafo)',
+          C: '— Está certo, mas será que, voltando na quinta-feira, eu encontro o meu papel pronto mesmo? (17º parágrafo)',
+          D: 'A muito custo, atenderam; isto é, confessaram que não podiam atender, por causa do jogo com a Bulgária. (2º parágrafo)',
+          E: 'Estava salva a honra da torcida, e o importuno retirou-se precipitadamente. (25º parágrafo)'
+        },
+        answer: 'D',
+        comment: 'A expressão "isto é" introduz uma retificação/esclarecimento do que foi dito anteriormente ("atenderam" → na verdade "confessaram que não podiam atender").'
+      },
+      {
+        id: '2022-03', exam: 'PMBA 2022 - FCC', num: 'Q03', subject: 'Língua Portuguesa',
+        q: '— Já sei que vai se desculpar. O momento não é para dissensões. O momento é de união nacional, cérebros e corações uníssonos. (14º parágrafo)\nO termo "dissensões" pode ser substituído, sem prejuízo para o sentido do texto original, por:',
+        options: { A: 'desavenças.', B: 'distrações.', C: 'mentiras.', D: 'hesitações.', E: 'especulações.' },
+        answer: 'A',
+        comment: 'Dissensão significa divergência, discórdia, conflito de opiniões ou desavença — em oposição à "união nacional" mencionada logo depois.'
+      },
+      {
+        id: '2022-05', exam: 'PMBA 2022 - FCC', num: 'Q05', subject: 'Língua Portuguesa',
+        q: 'É invariável quanto a gênero e a número o termo destacado em:',
+        options: {
+          A: 'Mas prometeram que MEU papel ficaria pronto hoje sem falta.',
+          B: 'QUE negócio é esse? (interrogativo/adjetivo em contexto)',
+          C: 'Eu ALIÁS não forço opinião de ninguém.',
+          D: 'É MUITA responsabilidade.',
+          E: 'Na hora da batalha, formamos uma frente ÚNICA.'
+        },
+        answer: 'C',
+        comment: '"Aliás" é um advérbio (palavra invariável: não sofre flexão de gênero nem de número). As demais variam (meu/minha, muito/muita, único/única).'
+      },
+      {
+        id: '2022-06', exam: 'PMBA 2022 - FCC', num: 'Q06', subject: 'Língua Portuguesa',
+        q: 'Verifica-se o emprego de vírgula(s) para isolar um vocativo em:',
+        options: {
+          A: 'Ah, o senhor é terrível, nem numa hora dessas esquece o seu papelzinho!',
+          B: 'Perdão, o jogo vai ser logo mais, às quinze horas.',
+          C: 'Mas, perdão, eu... eu...',
+          D: 'Na hora da batalha, formamos uma frente única.',
+          E: 'Seja razoável, meu amigo, procure colaborar.'
+        },
+        answer: 'E',
+        comment: '"Meu amigo" é um chamamento direto ao interlocutor (vocativo), devendo vir isolado por vírgulas.'
+      },
+      {
+        id: '2022-08', exam: 'PMBA 2022 - FCC', num: 'Q08', subject: 'Língua Portuguesa',
+        q: 'Observa-se o emprego de voz passiva em:',
+        options: {
+          A: 'Ninguém me atende?',
+          B: 'E os senhores por acaso foram escalados para jogar?',
+          C: 'É meio-dia, e já estão torcendo?',
+          D: 'Se vieram trabalhar, por que não trabalham?',
+          E: 'O senhor acha bem o 4-2-4 ou prefere o 4-3-3?'
+        },
+        answer: 'B',
+        comment: 'Locução verbal de voz passiva analítica: verbo auxiliar "ser" (foram) + particípio (escalados).'
+      },
+      {
+        id: '2022-09', exam: 'PMBA 2022 - FCC', num: 'Q09', subject: 'Língua Portuguesa',
+        q: 'Complete as lacunas I, II e III do texto de Ignacy Sachs:\n"Quase sessenta após [I] publicação... Graças [II] bem-sucedida industrialização... o Brasil se ergueu [III] posição de nona potência econômica do mundo."',
+        options: { A: 'à - a - à.', B: 'à - à - a.', C: 'a - à - a.', D: 'a - à - à.', E: 'a - a - à.' },
+        answer: 'D',
+        comment: 'I: "após a publicação" (sem crase após preposição "após"). II: "Graças à bem-sucedida..." (crase obrigatória). III: "se ergueu à posição" (crase obrigatória).'
+      },
+      {
+        id: '2022-10', exam: 'PMBA 2022 - FCC', num: 'Q10', subject: 'Língua Portuguesa',
+        q: '"É hoje um país mal desenvolvido por ter adotado um padrão de crescimento socialmente perverso."\nEm relação ao trecho que o antecede, o segmento "por ter adotado..." expressa ideia de:',
+        options: { A: 'concessão.', B: 'consequência.', C: 'condição.', D: 'comparação.', E: 'causa.' },
+        answer: 'E',
+        comment: 'A preposição "por" introduz uma oração subordinada adverbial causal (motivo/causa de o país ser mal desenvolvido).'
+      },
+      {
+        id: '2022-11', exam: 'PMBA 2022 - FCC', num: 'Q11', subject: 'Matemática/RLM',
+        q: 'Um setor administrativo recebeu 150 caixas de equipamentos que serão distribuídas para três grupos. O 1º grupo receberá 30 caixas a menos do que o 2º grupo e o 3º grupo a metade do que vai receber o 2º. O número de caixas que serão recebidas pelo 1º e 3º grupos juntos é:',
+        options: { A: '78', B: '52', C: '44', D: '80', E: '96' },
+        answer: 'A',
+        comment: 'Seja x o 2º grupo: (x - 30) + x + x/2 = 150 → 2,5x = 180 → x = 72. 1º grupo = 42, 3º grupo = 36. Soma do 1º e 3º = 42 + 36 = 78.'
+      },
+      {
+        id: '2022-12', exam: 'PMBA 2022 - FCC', num: 'Q12', subject: 'Matemática/RLM',
+        q: 'Em um fornecedor de uniformes, três camisas e duas calças custam, juntas, R$ 455,00, e um conjunto de calça e camisa do mesmo tipo custa R$ 190,00. O preço, em reais, para a compra de duas camisas e uma calça é:',
+        options: { A: '215', B: '240', C: '265', D: '280', E: '305' },
+        answer: 'C',
+        comment: 'Subtraindo as equações: (3C + 2K) - (C + K) = 455 - 190 → 2C + K = R$ 265,00.'
+      },
+      {
+        id: '2022-14', exam: 'PMBA 2022 - FCC', num: 'Q14', subject: 'Matemática/RLM',
+        q: 'Placas para identificação de veículos deverão conter 4 letras distintas. Se escolhermos as letras X, Y, Z e W, o número de placas distintas que poderão ser produzidas é:',
+        options: { A: '36', B: '24', C: '20', D: '16', E: '12' },
+        answer: 'B',
+        comment: 'Permutação simples de 4 elementos: P4 = 4! = 4 × 3 × 2 × 1 = 24.'
+      },
+      {
+        id: '2022-15', exam: 'PMBA 2022 - FCC', num: 'Q15', subject: 'Matemática/RLM',
+        q: 'A soma das raízes reais da equação x · (x - 1) · (x + 3) · (x² + 16) = 0 é:',
+        options: { A: '-2', B: '2', C: '0', D: '4', E: '16' },
+        answer: 'A',
+        comment: 'Raízes reais: x = 0, x = 1 e x = -3 (o fator x² + 16 = 0 não tem raízes reais). Soma: 0 + 1 + (-3) = -2.'
+      },
+      {
+        id: '2022-16', exam: 'PMBA 2022 - FCC', num: 'Q16', subject: 'Matemática/RLM',
+        q: 'Uma rampa será construída para acesso ao primeiro andar, que está a 2,5 m de altura. A inclinação será de 30° em relação ao térreo. O comprimento dessa rampa será:',
+        options: { A: '2 m', B: '3,5 m', C: '4 m', D: '4,5 m', E: '5 m' },
+        answer: 'E',
+        comment: 'sen(30°) = cateto oposto / hipotenusa → 1/2 = 2,5 / L → L = 5 m.'
+      },
+      {
+        id: '2022-21', exam: 'PMBA 2022 - FCC', num: 'Q21', subject: 'História',
+        q: 'A Sabinada foi uma revolta que eclodiu em Salvador e:',
+        options: {
+          A: 'teve entre seus líderes Francisco Sabino e João Carneiro, defensores do fim imediato da escravidão.',
+          B: 'foi reprimida em função do parco apoio recebido das camadas médias.',
+          C: 'ocorreu logo após a abdicação de Pedro I ao trono.',
+          D: 'defendia a separação da Bahia e que esta se constituísse em uma república independente e transitória, enquanto D. Pedro II não atingisse a maioridade.',
+          E: 'se contrapôs às medidas promulgadas pela Regência Trina.'
+        },
+        answer: 'D',
+        comment: 'A Sabinada (1837–1838) tinha caráter republicano transitório: separava a Bahia apenas até a maioridade de D. Pedro II.'
+      },
+      {
+        id: '2022-25', exam: 'PMBA 2022 - FCC', num: 'Q25', subject: 'História',
+        q: 'Sobre a Revolta dos Malês (Salvador, 1835), analise:\nI. Contou com ampla participação de escravizados africanos e afrodescendentes.\nII. O termo malê provém de origem iorubá que significa muçulmano.\nIII. Ocorreu durante o Primeiro Reinado.\nIV. Irmandades de negros e a Igreja Católica apoiaram a revolta.\nSão corretas APENAS:',
+        options: { A: 'I e II.', B: 'I e III.', C: 'I, III e IV.', D: 'II e IV.', E: 'II e III.' },
+        answer: 'A',
+        comment: 'A Revolta dos Malês ocorreu em 1835 (Período Regencial, não Primeiro Reinado) e não teve apoio da Igreja Católica. Logo, I e II estão corretas.'
+      },
+      {
+        id: '2022-27', exam: 'PMBA 2022 - FCC', num: 'Q27', subject: 'Geografia',
+        q: 'I. Áreas mais baixas e planas do relevo onde predominam processos de sedimentação.\nII. Áreas de médias e elevadas altitudes; superfícies irregulares e erosão predominante.\nOs textos I e II definem, respectivamente:',
+        options: { A: 'chapadas e planícies.', B: 'depressões e serras.', C: 'planícies e planaltos.', D: 'depressões e tabuleiros.', E: 'chapadas e serras.' },
+        answer: 'C',
+        comment: 'Planícies = predomínio de deposição/sedimentação. Planaltos = predomínio de erosão/desgaste.'
+      },
+      {
+        id: '2022-30', exam: 'PMBA 2022 - FCC', num: 'Q30', subject: 'Geografia',
+        q: 'Entre 2000 e 2018, a Bahia registrou o maior crescimento da área agrícola no Nordeste (+87,4%). O principal fator responsável foi a:',
+        options: {
+          A: 'introdução do cultivo de grãos no leste baiano.',
+          B: 'implantação de áreas vinícolas no vale do São Francisco.',
+          C: 'recuperação de áreas cacaueiras do sul do estado.',
+          D: 'instalação da pecuária leiteira nas áreas do cerrado.',
+          E: 'expansão da fronteira agrícola no oeste do estado.'
+        },
+        answer: 'E',
+        comment: 'O grande salto agrícola baiano decorreu da expansão da soja, algodão e milho no Oeste da Bahia (região do MATOPIBA — ex.: Luís Eduardo Magalhães e Barreiras).'
+      },
+      {
+        id: '2022-31', exam: 'PMBA 2022 - FCC', num: 'Q31', subject: 'Geografia',
+        q: 'Em relação à matriz energética, a fonte de energia mais utilizada no Brasil é:',
+        options: { A: 'Derivados da cana-de-açúcar.', B: 'Petróleo e seus derivados.', C: 'Gás natural.', D: 'Carvão Mineral.', E: 'Eólica.' },
+        answer: 'B',
+        comment: 'Na matriz ENERGÉTICA brasileira (diferente da matriz elétrica, liderada pela hidráulica), o petróleo e seus derivados ainda representam a maior fatia.'
+      },
+      {
+        id: '2022-36', exam: 'PMBA 2022 - FCC', num: 'Q36', subject: 'Atualidades',
+        q: 'Qual cantora conquistou o Grammy Latino de "Melhor Álbum de Música Popular Brasileira" em 2022 e se tornou a primeira artista assumidamente trans a levar esse prêmio?',
+        options: { A: 'Pabllo Vittar.', B: 'Liniker.', C: 'Linn da Quebrada.', D: 'Aretuza Lovi.', E: 'Gloria Groove.' },
+        answer: 'B',
+        comment: 'Liniker venceu o Grammy Latino 2022 na categoria Melhor Álbum de MPB com o disco "Indigo Borboleta Anil".'
+      },
+      {
+        id: '2022-39', exam: 'PMBA 2022 - FCC', num: 'Q39', subject: 'Atualidades',
+        q: 'O Parque de Exposições, em Salvador, foi palco do evento considerado o maior festival de cultura negra do mundo em sua segunda edição presencial:',
+        options: { A: 'Samba do Nordeste.', B: 'Carnaval na Primavera.', C: 'Afropunk Bahia.', D: 'Lollapalooza.', E: 'Rock in Salvador.' },
+        answer: 'C',
+        comment: 'O Afropunk Bahia tornou-se um marco cultural realizado em Salvador.'
+      },
+      {
+        id: '2022-43', exam: 'PMBA 2022 - FCC', num: 'Q43', subject: 'Informática',
+        q: 'No LibreOffice Impress 7.4.2 (português), o slide que atua como modelo para definir o plano de fundo e outras características de todos os slides é chamado de:',
+        options: { A: 'Design Pattern.', B: 'Slide Mestre.', C: 'Frame Default.', D: 'Head Slide.', E: 'Slide Base.' },
+        answer: 'B',
+        comment: 'O Slide Mestre controla o layout, fontes, cores e plano de fundo padrão de toda a apresentação.'
+      },
+      {
+        id: '2022-44', exam: 'PMBA 2022 - FCC', num: 'Q44', subject: 'Informática',
+        q: 'No LibreOffice Calc 7.4.2, para separar automaticamente os valores "1,2,3,4,5" da célula A1 em células de A1 a E1, clica-se no menu:',
+        options: { A: 'Dados > Classificar', B: 'Ferramentas > Atingir Meta', C: 'Dados > Texto para colunas...', D: 'Ferramentas > Fragmentar', E: 'Editar > Separar valores...' },
+        answer: 'C',
+        comment: 'O recurso "Texto para colunas..." no menu Dados divide o conteúdo de uma célula com base em um delimitador (como vírgula).'
+      },
+      {
+        id: '2022-45', exam: 'PMBA 2022 - FCC', num: 'Q45', subject: 'Informática',
+        q: 'No LibreOffice Writer 7.4.2, em uma lista de vários níveis, para avançar para o próximo nível (segundo nível) na nova linha pressiona-se:',
+        options: { A: 'Shift + Tab.', B: 'Insert ou Ins.', C: 'F2.', D: 'Tab.', E: 'Alt + Tab.' },
+        answer: 'D',
+        comment: 'A tecla Tab avança o recuo/nível da lista; Shift + Tab retorna ao nível anterior.'
+      },
+      {
+        id: '2022-46', exam: 'PMBA 2022 - FCC', num: 'Q46', subject: 'Informática',
+        q: 'No Windows 10 em português, o Gerenciador de Tarefas pode ser acessado após:',
+        options: {
+          A: 'pressionar Win + T.',
+          B: 'Iniciar > Configurações > Gerenciador de Processos.',
+          C: 'pressionar F11.',
+          D: 'clicar com botão direito em Iniciar > Gerenciador de Dispositivos.',
+          E: 'pressionar simultaneamente CTRL + ALT + DEL (ou DELETE).'
+        },
+        answer: 'E',
+        comment: 'CTRL + ALT + DEL abre a tela de segurança do Windows, onde consta a opção Gerenciador de Tarefas.'
+      },
+      {
+        id: '2022-48', exam: 'PMBA 2022 - FCC', num: 'Q48', subject: 'Informática',
+        q: 'Para criar, em um terminal Linux, uma pasta chamada "polmil", digita-se a instrução:',
+        options: { A: 'mkdir polmil', B: 'md polmil', C: 'create folder polmil', D: 'cf polmil', E: 'cd polmil' },
+        answer: 'A',
+        comment: 'No Linux, o comando mkdir (make directory) cria diretórios/pastas.'
+      },
+      {
+        id: '2022-49', exam: 'PMBA 2022 - FCC', num: 'Q49', subject: 'Informática',
+        q: 'Imediatamente após salvar um documento no Microsoft Word, pressionar simultaneamente ALT + F4 serve para:',
+        options: { A: 'maximizar a janela.', B: 'alternar para outra janela.', C: 'fechar o arquivo e a janela do Microsoft Word.', D: 'fechar apenas o arquivo mantendo o Word aberto.', E: 'minimizar a janela.' },
+        answer: 'C',
+        comment: 'ALT + F4 fecha o programa/janela ativa por completo.'
+      },
+      {
+        id: '2022-50', exam: 'PMBA 2022 - FCC', num: 'Q50', subject: 'Informática',
+        q: 'No prompt de comandos do Windows 10, o comando "ipconfig" serve para:',
+        options: { A: 'mudar o endereço IP.', B: 'ver o endereço IP do seu computador na rede.', C: 'renovar o endereço IP.', D: 'conectar à rede local.', E: 'obter o endereço IP público na internet.' },
+        answer: 'B',
+        comment: 'ipconfig exibe as configurações de rede locais (IPv4, máscara, gateway padrão).'
+      },
+      {
+        id: '2022-51', exam: 'PMBA 2022 - FCC', num: 'Q51', subject: 'Dir. Constitucional',
+        q: 'Nos termos da Constituição Federal (art. 3º), constitui um dos objetivos fundamentais da República Federativa do Brasil:',
+        options: { A: 'erradicar as desigualdades sociais e regionais.', B: 'reduzir a pobreza e a marginalização.', C: 'garantir o desenvolvimento nacional e internacional.', D: 'assegurar a cooperação entre os povos.', E: 'construir uma sociedade livre, justa e solidária.' },
+        answer: 'E',
+        comment: 'Art. 3º, I da CF/88: construir uma sociedade livre, justa e solidária. (Erradicar a pobreza e reduzir as desigualdades — a banca trocou os verbos nas letras A e B).'
+      },
+      {
+        id: '2022-52', exam: 'PMBA 2022 - FCC', num: 'Q52', subject: 'Dir. Constitucional',
+        q: 'De acordo com a Constituição Federal (art. 144), são órgãos responsáveis pela segurança pública, dentre outros:',
+        options: { A: 'polícias penais estaduais e municipais e polícia federal.', B: 'polícias militares e corpos de bombeiros militares.', C: 'seguranças de empresas privadas e polícia ferroviária federal.', D: 'polícia ferroviária federal e polícias penais municipais.', E: 'corpos de bombeiros civis e polícias militares.' },
+        answer: 'B',
+        comment: 'Art. 144, V: polícias militares e corpos de bombeiros militares. Não existem polícias penais municipais.'
+      },
+      {
+        id: '2022-53', exam: 'PMBA 2022 - FCC', num: 'Q53', subject: 'Dir. Constitucional',
+        q: 'Virgulino tem uma dívida civil vencida de R$ 5.000,00. Nos termos da Constituição Federal, a prisão civil por dívida é:',
+        options: {
+          A: 'vedada para valores inferiores a R$ 10.000,00.',
+          B: 'permitida para valores superiores a R$ 3.000,00.',
+          C: 'vedada em qualquer hipótese.',
+          D: 'permitida para o responsável pelo pagamento de obrigação alimentícia, se o inadimplemento decorre de ato voluntário e inescusável do devedor.',
+          E: 'permitida ainda que o inadimplemento seja involuntário e escusável.'
+        },
+        answer: 'D',
+        comment: 'Art. 5º, LXVII da CF/88: permite-se a prisão civil do devedor de pensão alimentícia em caso de inadimplemento voluntário e inescusável.'
+      },
+      {
+        id: '2022-54', exam: 'PMBA 2022 - FCC', num: 'Q54', subject: 'Dir. Constitucional',
+        q: 'Nos termos da Constituição Federal (art. 37), a Administração Pública é regida, dentre outros, pelos princípios da:',
+        options: { A: 'tipicidade, legalidade e impessoalidade.', B: 'autoexecutoriedade, moralidade e impessoalidade.', C: 'moralidade, publicidade e eficiência.', D: 'eficiência, imperatividade e legalidade.', E: 'impessoalidade, moralidade e autoexecutoriedade.' },
+        answer: 'C',
+        comment: 'Mnemônico LIMPE: Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência.'
+      },
+      {
+        id: '2022-55', exam: 'PMBA 2022 - FCC', num: 'Q55', subject: 'Dir. Constitucional',
+        q: 'O Conselho de Defesa Nacional, constituindo-se em um órgão de consulta do Presidente da República, é integrado, na qualidade de membros natos, dentre outros, por: (QUESTÃO ATRIBUÍDA A TODOS NO GABARITO OFICIAL FCC)',
+        options: {
+          A: 'Vice-Presidente da República e Ministro da Justiça.',
+          B: 'líderes da maioria no Senado Federal e Governadores de Estado.',
+          C: 'Vice-Governadores de Estado e Vice-Presidente da República.',
+          D: 'líderes da maioria no Senado Federal e Governadores de Estado.',
+          E: 'Presidente do Senado Federal e Prefeitos das Capitais.'
+        },
+        answer: 'T',
+        comment: 'Gabarito Oficial FCC: T (Questão Atribuída a Todos os Candidatos / Anulada). Havia erro material (alternativas B e D repetidas).'
+      },
+      {
+        id: '2022-56', exam: 'PMBA 2022 - FCC', num: 'Q56', subject: 'Direitos Humanos',
+        q: 'Nos termos da Declaração Universal dos Direitos Humanos (1948):',
+        options: {
+          A: 'todo ser humano tem direitos sem distinção, salvo se fundada na condição política do país.',
+          B: 'ninguém será submetido à tortura, salvo em período de guerra declarada.',
+          C: 'o direito de asilo aplica-se mesmo para crimes de direito comum.',
+          D: 'ninguém será mantido em escravidão ou servidão, sendo a escravidão e o tráfico de escravos proibidos em todas as suas formas.',
+          E: 'admite-se pena mais grave se prevista em norma internacional.'
+        },
+        answer: 'D',
+        comment: 'Literalidade do Artigo 4º da Declaração Universal dos Direitos Humanos (DUDH/1948).'
+      },
+      {
+        id: '2022-64', exam: 'PMBA 2022 - FCC', num: 'Q64', subject: 'Dir. Administrativo',
+        q: 'Na hipótese de o administrador público praticar conduta fora dos limites da lei, expressa ou implicitamente, produzindo resultado ilegítimo, haverá:',
+        options: { A: 'exercício regular de direito.', B: 'aplicação regular de prerrogativa.', C: 'uso do poder-dever.', D: 'abuso de poder.', E: 'utilização do direito administrativo de agir.' },
+        answer: 'D',
+        comment: 'O abuso de poder abrange o excesso de poder (extrapola a competência legal) e o desvio de poder/finalidade.'
+      },
+      {
+        id: '2022-65', exam: 'PMBA 2022 - FCC', num: 'Q65', subject: 'Dir. Administrativo',
+        q: 'Nos termos do Estatuto dos Policiais Militares do Estado da Bahia (Lei Estadual nº 7.990/2001), são formas de provimento do cargo de policial militar:',
+        options: { A: 'nomeação e reintegração.', B: 'nomeação e remoção.', C: 'remoção e reintegração.', D: 'reintegração e transferência.', E: 'transferência e nomeação.' },
+        answer: 'A',
+        comment: 'Remoção e transferência são formas de deslocamento, não de provimento. Nomeação e reintegração são formas de provimento.'
+      },
+      {
+        id: '2022-68', exam: 'PMBA 2022 - FCC', num: 'Q68', subject: 'Dir. Penal',
+        q: 'De acordo com a Lei nº 9.455/1997 (Crimes de Tortura):\nI. A pena será cumprida integralmente em regime fechado.\nII. A condenação acarretará perda do cargo e interdição pelo dobro do prazo da pena.\nIII. O crime de tortura é inafiançável e insuscetível de graça ou anistia.\nIV. Aumenta-se a pena até o dobro se cometido mediante sequestro.\nEstá correto APENAS:',
+        options: { A: 'I, III e IV.', B: 'I e IV.', C: 'I e III.', D: 'II e IV.', E: 'II e III.' },
+        answer: 'E',
+        comment: 'I (errada): regime INICIALMENTE fechado (não integralmente). IV (errada): aumenta de 1/6 a 1/3 se cometido mediante sequestro. Logo, II e III corretas.'
+      },
+      {
+        id: '2022-69', exam: 'PMBA 2022 - FCC', num: 'Q69', subject: 'Dir. Penal',
+        q: 'Arthur ofereceu dinheiro a policiais civis para não apreenderem equipamentos de jogo ilegal, o que foi prontamente aceito. Diante disso:',
+        options: {
+          A: 'todos praticaram corrupção ativa.',
+          B: 'Arthur praticou corrupção passiva e os policiais corrupção ativa.',
+          C: 'Arthur praticou o crime de corrupção ativa, enquanto Bruno e Cândido praticaram o crime de corrupção passiva.',
+          D: 'todos praticaram corrupção passiva.',
+          E: 'a conduta de Arthur é mera contravenção.'
+        },
+        answer: 'C',
+        comment: 'Particular que oferece/promete vantagem indevida = corrupção ativa (art. 333 CP). Funcionário público que solicita/recebe/aceita promessa = corrupção passiva (art. 317 CP).'
+      },
+      {
+        id: '2022-70', exam: 'PMBA 2022 - FCC', num: 'Q70', subject: 'Dir. Penal',
+        q: 'Carlos, pilotando sua motocicleta, aproximou-se da ciclista Marina e passou a mão em suas nádegas, fugindo em seguida. Carlos praticou em tese o crime de:',
+        options: { A: 'importunação sexual.', B: 'assédio sexual.', C: 'tentativa de estupro.', D: 'estupro consumado.', E: 'estupro privilegiado.' },
+        answer: 'A',
+        comment: 'Art. 215-A CP: praticar contra alguém e sem sua anuência ato libidinoso com o objetivo de satisfazer a própria lascívia ou a de terceiro.'
+      },
+      {
+        id: '2022-71', exam: 'PMBA 2022 - FCC', num: 'Q71', subject: 'Igualdade Racial e de Gênero',
+        q: 'De acordo com o Estatuto da Igualdade Racial (Lei 12.288/2010), o estudo da história geral da África e da história da população negra no Brasil é:',
+        options: {
+          A: 'obrigatório somente nos estabelecimentos públicos.',
+          B: 'facultativo nos estabelecimentos públicos e privados.',
+          C: 'obrigatório nos estabelecimentos de ensino fundamental e de ensino médio, públicos e privados.',
+          D: 'facultativo somente nos estabelecimentos privados.',
+          E: 'obrigatório somente no ensino médio.'
+        },
+        answer: 'C',
+        comment: 'Art. 11 do Estatuto da Igualdade Racial: obrigatório nos estabelecimentos de ensino fundamental e médio, públicos e privados.'
+      },
+      {
+        id: '2022-73', exam: 'PMBA 2022 - FCC', num: 'Q73', subject: 'Igualdade Racial e de Gênero',
+        q: 'É considerado afiançável o crime de:',
+        options: {
+          A: 'tortura.',
+          B: 'racismo.',
+          C: 'tráfico de entorpecentes.',
+          D: 'ameaça no âmbito de violência doméstica e familiar contra a mulher.',
+          E: 'ação de grupos armados contra a ordem constitucional.'
+        },
+        answer: 'D',
+        comment: 'Tortura, tráfico e terrorismo/hediondos (3T+H) e racismo/ação de grupos armados (RAÇÃO) são inafiançáveis pela CF/88. Ameaça admite fiança.'
+      },
+      {
+        id: '2022-77', exam: 'PMBA 2022 - FCC', num: 'Q77', subject: 'Dir. Penal Militar',
+        q: 'Opor-se à execução de ato legal, mediante ameaça ou violência ao executor, ou a quem esteja prestando auxílio, configura, nos termos do CPM, o crime de:',
+        options: { A: 'Resistência mediante ameaça ou violência.', B: 'Recusa de obediência.', C: 'Oposição a ordem de sentinela.', D: 'Descumprimento de missão.', E: 'Motim, revolta ou conspiração.' },
+        answer: 'A',
+        comment: 'Definição literal do art. 177 do Código Penal Militar.'
+      },
+      {
+        id: '2022-78', exam: 'PMBA 2022 - FCC', num: 'Q78', subject: 'Dir. Penal Militar',
+        q: 'Emerson, policial militar, presenciou dois colegas embriagados, deixando, por amizade, de comunicar o fato ao seu superior. Agindo dessa forma, Emerson praticou em tese:',
+        options: { A: 'desrespeito a superior.', B: 'mera infração administrativa.', C: 'descumprimento de missão.', D: 'desobediência.', E: 'prevaricação.' },
+        answer: 'E',
+        comment: 'Art. 319 do CPM: deixar de praticar ato de ofício para satisfazer interesse ou sentimento pessoal (amizade).'
+      },
+      {
+        id: '2022-80', exam: 'PMBA 2022 - FCC', num: 'Q80', subject: 'Dir. Penal Militar',
+        q: 'Ronaldo, soldado PM, estacionou a viatura para lanchar, deixando as chaves no interior do veículo. Distraído, um indivíduo subtraiu a viatura. Ronaldo praticou em tese o crime de:',
+        options: { A: 'peculato-furto.', B: 'peculato culposo.', C: 'prevaricação.', D: 'concussão.', E: 'desobediência culposa.' },
+        answer: 'B',
+        comment: 'Art. 303, § 3º do CPM: concorrer culposamente (por negligência/imprudência) para o crime de outrem.'
+      },
+
+      // ===================== PMBA 2019 (IBFC) - 22 QUESTÕES =====================
+      {
+        id: '2019-08', exam: 'PMBA 2019 - IBFC', num: 'Q08', subject: 'Língua Portuguesa',
+        q: 'Quanto às normas para o uso do acento grave (crase), assinale a alternativa correta:',
+        options: {
+          A: 'Os médicos atenderão nas salas de 1 à 5.',
+          B: 'Desde às duas horas estou no ponto.',
+          C: 'Eu assisti à cerimônia do casamento de minha sobrinha.',
+          D: 'As encomendas já foram repassadas à todas as escolas.',
+          E: 'A moça vai à pé todos os dias para o trabalho.'
+        },
+        answer: 'C',
+        comment: 'Quem assiste (no sentido de ver/presenciar) assiste A alguma coisa + artigo "a" de cerimônia = crase obrigatória ("à cerimônia").'
+      },
+      {
+        id: '2019-10', exam: 'PMBA 2019 - IBFC', num: 'Q10', subject: 'Língua Portuguesa',
+        q: 'Na charge sobre o Novo Acordo Ortográfico ("Que drama! Não existo mais!!" / "fui expulso da gangue do mandachuva e me tornei um antissocial"), as falas referem-se, respectivamente, aos sinais abolidos:',
+        options: { A: 'dois pontos / travessão.', B: 'trema / hífen.', C: 'reticências / traço.', D: 'dois pontos / hífen.', E: 'reticências / travessão.' },
+        answer: 'B',
+        comment: 'O trema foi abolido em palavras portuguesas e o hífen foi removido em palavras como "mandachuva" e "antissocial".'
+      },
+      {
+        id: '2019-11', exam: 'PMBA 2019 - IBFC', num: 'Q11', subject: 'Matemática/RLM',
+        q: 'Observe a disjunção: "Marcelo não gosta de futebol ou Bruno não gosta de natação". A negação lógica dessa proposição é:',
+        options: {
+          A: 'Marcelo gosta de futebol e Bruno não gosta de natação.',
+          B: 'Marcelo gosta de futebol se e somente se Bruno gosta de natação.',
+          C: 'Ou Marcelo gosta de futebol ou Bruno gosta de natação.',
+          D: 'Marcelo gosta de futebol e Bruno gosta de natação.',
+          E: 'Marcelo não gosta de futebol e Bruno não gosta de natação.'
+        },
+        answer: 'D',
+        comment: 'Lei de De Morgan: ¬(¬p ∨ ¬q) ≡ p ∧ q. Troca-se o "ou" pelo "e" e negam-se ambas as partes.'
+      },
+      {
+        id: '2019-12', exam: 'PMBA 2019 - IBFC', num: 'Q12', subject: 'Matemática/RLM',
+        q: 'Em uma prateleira de biblioteca, deseja-se dispor 4 livros distintos. Sabendo que a prateleira possui 10 espaços, o número de maneiras distintas é:',
+        options: { A: '3628800', B: '5040', C: '151200', D: '720', E: '24' },
+        answer: 'B',
+        comment: 'Arranjo simples: A(10,4) = 10 × 9 × 8 × 7 = 5.040 maneiras.'
+      },
+      {
+        id: '2019-14', exam: 'PMBA 2019 - IBFC', num: 'Q14', subject: 'Matemática/RLM',
+        q: 'Considere a proposição: "Todo pesquisador é estudioso." Assinale a alternativa que NÃO apresenta uma negação dessa proposição:',
+        options: {
+          A: 'Existe algum pesquisador que não é estudioso.',
+          B: 'Algum pesquisador não é estudioso.',
+          C: 'Pelo menos um pesquisador não é estudioso.',
+          D: 'Existe pesquisador que não é estudioso.',
+          E: 'Nenhum pesquisador é estudioso.'
+        },
+        answer: 'E',
+        comment: 'Para negar "TODO A é B", basta um contraexemplo ("ALGUM/EXISTE/PELO MENOS UM A não é B"). Nunca se nega "Todo" com "Nenhum".'
+      },
+      {
+        id: '2019-27', exam: 'PMBA 2019 - IBFC', num: 'Q27', subject: 'Geografia',
+        q: 'No que concerne aos biomas que estão presentes no estado da Bahia, assinale a alternativa correta:',
+        options: { A: 'Amazônia, Cerrado e Mata Atlântica.', B: 'Amazônia, Caatinga e Pampa.', C: 'Amazônia, Mata Atlântica e Pampa.', D: 'Cerrado, Caatinga e Mata Atlântica.', E: 'Cerrado, Caatinga e Pampa.' },
+        answer: 'D',
+        comment: 'A Bahia abriga três biomas brasileiros: Mata Atlântica (litoral/sul), Caatinga (semiárido) e Cerrado (oeste baiano).'
+      },
+      {
+        id: '2019-33', exam: 'PMBA 2019 - IBFC', num: 'Q33', subject: 'Geografia',
+        q: 'A cor ou raça predominantemente autodeclarada pela população do estado da Bahia, de acordo com o Censo Demográfico de 2010 (IBGE), foi:',
+        options: { A: 'Amarela', B: 'Parda', C: 'Preta', D: 'Branca', E: 'Indígena' },
+        answer: 'B',
+        comment: 'Segundo o Censo 2010 do IBGE, a maioria da população baiana autodeclarou-se parda.'
+      },
+      {
+        id: '2019-36', exam: 'PMBA 2019 - IBFC', num: 'Q36', subject: 'Atualidades',
+        q: 'O termo comumente utilizado para se referir à decisão do Reino Unido de deixar a União Europeia (UE) é:',
+        options: { A: 'Ukexit', B: 'Outofue', C: 'Brexit', D: 'Brexid', E: 'British-leave' },
+        answer: 'C',
+        comment: 'Brexit = Britain + Exit (saída do Reino Unido da União Europeia).'
+      },
+      {
+        id: '2019-41', exam: 'PMBA 2019 - IBFC', num: 'Q41', subject: 'Atualidades',
+        q: 'Em junho de 2019, o STF determinou por 8 votos a 3 que a discriminação por orientação sexual e identidade de gênero passe a ser punida pela:',
+        options: { A: 'Lei dos Crimes Hediondos.', B: 'Lei Maria da Penha.', C: 'Lei de Execução Penal.', D: 'Lei de Racismo (define crimes de preconceito de raça ou cor).', E: 'Lei Menino Bernardo.' },
+        answer: 'D',
+        comment: 'O STF enquadrou a homotransfobia na Lei nº 7.716/89 (Lei de Racismo) até que o Congresso legisle especificamente sobre o tema.'
+      },
+      {
+        id: '2019-42', exam: 'PMBA 2019 - IBFC', num: 'Q42', subject: 'Atualidades',
+        q: 'Os relatos de ___________ contra brasileiros em Portugal — maior comunidade estrangeira no país — tiveram aumento expressivo de 150% em 12 meses.',
+        options: { A: 'xenofobia', B: 'acrofobia', C: 'claustrofobia', D: 'homofobia', E: 'monofobia' },
+        answer: 'A',
+        comment: 'Xenofobia é o preconceito, aversão ou discriminação contra estrangeiros ou imigrantes.'
+      },
+      {
+        id: '2019-43', exam: 'PMBA 2019 - IBFC', num: 'Q43', subject: 'Informática',
+        q: 'No MS Excel 2010 (português), a função que permite arredondar um número até uma quantidade especificada de dígitos é:',
+        options: { A: 'ARRED', B: 'ARREDMULTB.PRECISO', C: 'ARREDIG', D: 'ARRED.PRECISO', E: 'ARRUMAR' },
+        answer: 'A',
+        comment: 'A função =ARRED(núm; núm_dígitos) arredonda um número para a quantidade especificada de casas decimais.'
+      },
+      {
+        id: '2019-44', exam: 'PMBA 2019 - IBFC', num: 'Q44', subject: 'Informática',
+        q: 'No MS Excel 2010, a fórmula correta para somar o intervalo de A1 até A5 apenas os valores maiores que vinte é:',
+        options: { A: '=SOMASE(A1:A5;>20)', B: '=SE(A1:A5>20;SOMA())', C: '=SOMA(SE(A1:A5>20))', D: '=SOMASE(A1^A5;">20")', E: '=SOMASE(A1:A5;">20")' },
+        answer: 'E',
+        comment: 'Na função SOMASE, o critério com operador lógico deve ficar obrigatoriamente entre aspas duplas: ">20".'
+      },
+      {
+        id: '2019-45', exam: 'PMBA 2019 - IBFC', num: 'Q45', subject: 'Informática',
+        q: 'Para obter o endereço IP do computador na rede em linha de comando no Windows 10, utiliza-se:',
+        options: { A: 'netsh -a', B: 'ipconfig', C: 'getip -a', D: 'ifconfig', E: 'ipaddress' },
+        answer: 'B',
+        comment: 'ipconfig é o utilitário nativo do Windows; ifconfig é do Linux/Unix.'
+      },
+      {
+        id: '2019-48', exam: 'PMBA 2019 - IBFC', num: 'Q48', subject: 'Informática',
+        q: 'Assinale a alternativa correta quanto ao conceito de intranet:',
+        options: { A: 'rede de propaganda de uma empresa.', B: 'sinônimo de internet.', C: 'rede de telecom.', D: 'rede pública.', E: 'rede de uso interno de uma instituição.' },
+        answer: 'E',
+        comment: 'Intranet é uma rede privada de uso interno de uma organização que utiliza os mesmos protocolos da Internet.'
+      },
+      {
+        id: '2019-49', exam: 'PMBA 2019 - IBFC', num: 'Q49', subject: 'Informática',
+        q: 'Para enviar um e-mail com comunicado geral a vários destinatários de forma que eles não conheçam uns aos outros, utiliza-se o campo:',
+        options: { A: 'Cco', B: 'Coc', C: 'Ccc', D: 'Coo', E: 'Cc' },
+        answer: 'A',
+        comment: 'Cco (Cópia Carbono Oculta / Bcc) oculta os endereços dos demais destinatários.'
+      },
+      {
+        id: '2019-50', exam: 'PMBA 2019 - IBFC', num: 'Q50', subject: 'Informática',
+        q: 'São exemplos corretos de serviços de armazenamento de arquivos em nuvem:',
+        options: { A: 'Dropbox e Google Chrome', B: 'Firefox e Mozilla', C: 'Google Arq e Team Viewer', D: 'Dropbox e Google Drive', E: 'Google Arq e Firefox' },
+        answer: 'D',
+        comment: 'Dropbox e Google Drive (assim como OneDrive e iCloud) são serviços de armazenamento em nuvem.'
+      },
+      {
+        id: '2019-53', exam: 'PMBA 2019 - IBFC', num: 'Q53', subject: 'Dir. Constitucional',
+        q: 'Nos termos do art. 144 da Constituição Federal, NÃO integra o rol dos incisos de órgãos de segurança pública:',
+        options: { A: 'Guardas Municipais', B: 'Polícia Federal', C: 'Polícia Rodoviária Federal', D: 'Polícias Civis', E: 'Polícias militares e corpos de bombeiros militares' },
+        answer: 'A',
+        comment: 'As Guardas Municipais aparecem no § 8º do art. 144 (proteção de bens, serviços e instalações), e não nos incisos do caput.'
+      },
+      {
+        id: '2019-61', exam: 'PMBA 2019 - IBFC', num: 'Q61', subject: 'Dir. Administrativo',
+        q: 'O art. 37, § 1º da CF/88 proíbe nomes, símbolos ou imagens que caracterizem promoção pessoal de autoridades em publicidade pública. Trata-se do:',
+        options: { A: 'Princípio da especialidade.', B: 'Princípio da tutela.', C: 'Princípio da impessoalidade.', D: 'Princípio da hierarquia.', E: 'Princípio da continuidade.' },
+        answer: 'C',
+        comment: 'O princípio da impessoalidade veda a promoção pessoal do agente público utilizando a máquina pública.'
+      },
+      {
+        id: '2019-68', exam: 'PMBA 2019 - IBFC', num: 'Q68', subject: 'Dir. Penal',
+        q: 'Apresenta-se como causa excludente de ilicitude:',
+        options: { A: 'o exercício regular de direito.', B: 'a inimputabilidade.', C: 'a coação moral irresistível.', D: 'a obediência hierárquica.', E: 'o erro sobre a ilicitude do fato.' },
+        answer: 'A',
+        comment: 'Excludentes de ilicitude (art. 23 CP): estado de necessidade, legítima defesa, estrito cumprimento de dever legal e exercício regular de direito. As demais excluem a culpabilidade.'
+      },
+      {
+        id: '2019-71', exam: 'PMBA 2019 - IBFC', num: 'Q71', subject: 'Igualdade Racial e de Gênero',
+        q: 'Nos termos do art. 4º da CF/88, NÃO constitui princípio regente das relações internacionais brasileiras:',
+        options: { A: 'Pluralismo político.', B: 'Prevalência dos direitos humanos.', C: 'Repúdio ao terrorismo e ao racismo.', D: 'Cooperação entre os povos.', E: 'Concessão de asilo político.' },
+        answer: 'A',
+        comment: 'Pluralismo político é um FUNDAMENTO da República (art. 1º, V), e não princípio de relações internacionais (art. 4º).'
+      },
+      {
+        id: '2019-76', exam: 'PMBA 2019 - IBFC', num: 'Q76', subject: 'Dir. Penal Militar',
+        q: 'Sobre o que constitui a conduta típica do crime militar de motim (CPM), assinale a alternativa correta:',
+        options: {
+          A: 'reunirem-se dois militares com armamento praticando violência fora de área militar.',
+          B: 'reunirem-se militares desarmados agindo contra a ordem recebida de superior, ou negando-se a cumpri-la.',
+          C: 'reunirem-se mais de dois militares com material bélico.',
+          D: 'deixar o militar de levar conspiração ao conhecimento do superior.',
+          E: 'reunirem-se militares armados, recusando obediência a superior (isso é Revolta).'
+        },
+        answer: 'B',
+        comment: 'No motim os militares agem DESARMADOS. Se estiverem armados, o crime é REVOLTA (art. 149, parágrafo único do CPM).'
+      },
+      {
+        id: '2019-78', exam: 'PMBA 2019 - IBFC', num: 'Q78', subject: 'Dir. Penal Militar',
+        q: 'O ato de "retardar ou deixar de praticar, indevidamente, ato de ofício, ou praticá-lo contra expressa disposição de lei, para satisfazer interesse ou sentimento pessoal" configura:',
+        options: { A: 'abuso de confiança.', B: 'condescendência criminosa.', C: 'omissão de dever funcional.', D: 'retardamento de ato de ofício.', E: 'prevaricação.' },
+        answer: 'E',
+        comment: 'Definição literal do crime de prevaricação (art. 319 do CPM).'
+      },
+
+      // ===================== PMBA 2017 (IBFC) - 18 QUESTÕES =====================
+      {
+        id: '2017-10', exam: 'PMBA 2017 - IBFC', num: 'Q10', subject: 'Língua Portuguesa',
+        q: 'Assinale a opção em que se registra um uso incorreto no emprego das expressões de tratamento: (QUESTÃO ANULADA PELA BANCA IBFC)',
+        options: {
+          A: 'Vossa Senhoria estudastes em uma notória instituição.',
+          B: 'Vossa Santidade é bem-vinda ao Brasil.',
+          C: 'Vossa Excelência redigiu o processo.',
+          D: 'Sua Excelência pretende arquivar o caso.',
+          E: 'Sua Senhoria deveria acreditar nos funcionários, afirmou o operário ao gerente.'
+        },
+        answer: '*',
+        comment: 'Gabarito Oficial IBFC: * (ANULADA após recurso).'
+      },
+      {
+        id: '2017-11', exam: 'PMBA 2017 - IBFC', num: 'Q11', subject: 'Matemática/RLM',
+        q: 'Numa tropa com 80 soldados, 37 gostam de natação, 25 gostam de futebol e 8 gostam de ambas as modalidades. O total de soldados que não gostam de nenhuma dessas modalidades é:',
+        options: { A: '54', B: '26', C: '36', D: '20', E: '10' },
+        answer: 'B',
+        comment: 'União = 37 + 25 - 8 = 54. Nenhuma modalidade = 80 - 54 = 26 soldados.'
+      },
+      {
+        id: '2017-14', exam: 'PMBA 2017 - IBFC', num: 'Q14', subject: 'Matemática/RLM',
+        q: 'Se o valor lógico de uma proposição p é verdade (V) e o valor lógico de q é falso (F), então é correto afirmar que o valor lógico:',
+        options: {
+          A: 'da conjunção entre p e q é falso.',
+          B: 'da disjunção entre p e q é falso.',
+          C: 'do bicondicional entre p e q é verdade.',
+          D: 'do condicional p → q é verdade.',
+          E: 'da negação da disjunção é verdade.'
+        },
+        answer: 'A',
+        comment: 'Na conjunção (p ∧ q), o resultado só é verdadeiro se AMBAS forem verdadeiras. V ∧ F = Falso.'
+      },
+      {
+        id: '2017-15', exam: 'PMBA 2017 - IBFC', num: 'Q15', subject: 'Matemática/RLM',
+        q: 'A frase "Se o soldado chegou atrasado, então não fez atividade física" é logicamente equivalente a:',
+        options: {
+          A: 'O soldado chegou atrasado e não fez atividade física.',
+          B: 'O soldado chegou atrasado e fez atividade física.',
+          C: 'O soldado chegou atrasado ou fez atividade física.',
+          D: 'O soldado não chegou atrasado ou não fez atividade física.',
+          E: 'O soldado chegou atrasado se, e somente se, não fez atividade física.'
+        },
+        answer: 'D',
+        comment: 'Equivalência NEYMAR (NEga a primeira, Mantém a segunda, troca → por OU): ¬p ∨ q.'
+      },
+      {
+        id: '2017-19', exam: 'PMBA 2017 - IBFC', num: 'Q19', subject: 'História',
+        q: 'Sobre a Guerra de Canudos liderada por Antônio Conselheiro, analise as afirmativas (V/F): (QUESTÃO ANULADA PELA BANCA IBFC)',
+        options: { A: 'V, F, V, V, V', B: 'V, F, V, F, V', C: 'F, F, V, V, F', D: 'V, V, V, V, V', E: 'V, F, F, F, V' },
+        answer: '*',
+        comment: 'Gabarito Oficial IBFC: * (ANULADA após recurso).'
+      },
+      {
+        id: '2017-21', exam: 'PMBA 2017 - IBFC', num: 'Q21', subject: 'Geografia',
+        q: 'O trecho da música "Inclassificáveis", de Arnaldo Antunes ("aqui somos mulatos, cafuzos, pardos, mamelucos, sararás..."), expressa um processo denominado:',
+        options: { A: 'genocídio indígena.', B: 'hegemonia branca.', C: 'permanência quilombola.', D: 'miscigenação.', E: 'europeização.' },
+        answer: 'D',
+        comment: 'A letra exalta a mistura étnico-racial e cultural brasileira (miscigenação).'
+      },
+      {
+        id: '2017-31', exam: 'PMBA 2017 - IBFC', num: 'Q31', subject: 'Dir. Constitucional',
+        q: 'O poder capaz de criar uma nova realidade a partir da elaboração de uma Constituição Federal é chamado:',
+        options: { A: 'Poder Constituinte Originário.', B: 'Poder Constituinte Derivado.', C: 'Poder Constituinte de Grau Inicial.', D: 'Poder Constituinte Contextual.', E: 'Poder Constituinte Estruturativo.' },
+        answer: 'A',
+        comment: 'O Poder Constituinte Originário é inicial, autônomo, ilimitado juridicamente e incondicionado.'
+      },
+      {
+        id: '2017-33', exam: 'PMBA 2017 - IBFC', num: 'Q33', subject: 'Dir. Constitucional',
+        q: 'Uma criança nascida no Brasil, enquanto seus pais estrangeiros visitam o país como turistas, é considerada pela CF/88:',
+        options: { A: 'Brasileira naturalizada.', B: 'Estrangeira.', C: 'Estrangeira residente.', D: 'Brasileira mediante opção.', E: 'Brasileira nata.' },
+        answer: 'E',
+        comment: 'Art. 12, I, "a" da CF/88 (critério jus soli): é brasileiro nato o nascido na República Federativa do Brasil, ainda que de pais estrangeiros, desde que estes não estejam a serviço de seu país.'
+      },
+      {
+        id: '2017-36', exam: 'PMBA 2017 - IBFC', num: 'Q36', subject: 'Dir. Constitucional',
+        q: 'Sobre a estabilidade do servidor público na CF/88 (art. 41), assinale a correta:',
+        options: {
+          A: 'estáveis após 3 anos; só perdem o cargo por sentença judicial.',
+          B: 'estáveis após 5 anos; só perdem o cargo por sentença judicial.',
+          C: 'são estáveis após três anos de efetivo exercício e o servidor estável perderá o cargo, entre outras hipóteses, em virtude de sentença judicial transitada em julgado.',
+          D: 'estáveis após 5 anos; perdem por processo administrativo.',
+          E: 'estáveis após 3 anos; só perdem por processo administrativo.'
+        },
+        answer: 'C',
+        comment: 'A estabilidade é adquirida após 3 anos, e a perda do cargo ocorre por: sentença transitada em julgado, PAD com ampla defesa ou avaliação periódica de desempenho.'
+      },
+      {
+        id: '2017-47', exam: 'PMBA 2017 - IBFC', num: 'Q47', subject: 'Dir. Administrativo',
+        q: 'Denomina-se a atividade que a Administração Pública executa, direta ou indiretamente, para satisfazer a necessidade coletiva, sob regime jurídico predominantemente público:',
+        options: { A: 'Intervenção.', B: 'Serviço público.', C: 'Polícia judiciária.', D: 'Polícia administrativa.', E: 'Intervenção judicial.' },
+        answer: 'B',
+        comment: 'Conceito clássico de Serviço Público (Celso Antônio / Maria Sylvia Di Pietro).'
+      },
+      {
+        id: '2017-48', exam: 'PMBA 2017 - IBFC', num: 'Q48', subject: 'Dir. Administrativo',
+        q: 'O atributo do ato administrativo segundo o qual presumem-se verdadeiros os fatos alegados pela Administração (como certidões e atestados com fé pública) é a:',
+        options: { A: 'Presunção de legalidade.', B: 'Presunção de dualidade.', C: 'Presunção de veracidade.', D: 'Presunção de economicidade.', E: 'Presunção de gratuidade.' },
+        answer: 'C',
+        comment: 'Presunção de legitimidade/legalidade diz respeito ao direito (lei); presunção de veracidade diz respeito aos FATOS.'
+      },
+      {
+        id: '2017-51', exam: 'PMBA 2017 - IBFC', num: 'Q51', subject: 'Dir. Administrativo',
+        q: 'Requisitos de nacionalidade e idade para ingresso na PMBA, segundo a Lei Estadual nº 7.990/2001:',
+        options: {
+          A: 'brasileiro nato ou estrangeiro, 18 a 30 anos.',
+          B: 'brasileiro nato ou naturalizado, 21 a 30 anos.',
+          C: 'brasileiro nato ou estrangeiro, 20 a 45 anos.',
+          D: 'brasileiro nato ou naturalizado, 18 a 35 anos.',
+          E: 'ser brasileiro nato ou naturalizado e ter o mínimo de dezoito e o máximo de trinta anos de idade.'
+        },
+        answer: 'E',
+        comment: 'Art. 5º da Lei Estadual nº 7.990/2001: brasileiro (nato ou naturalizado) com idade mínima de 18 e máxima de 30 anos.'
+      },
+      {
+        id: '2017-52', exam: 'PMBA 2017 - IBFC', num: 'Q52', subject: 'Dir. Administrativo',
+        q: 'Sobre escala hierárquica na Lei Estadual nº 7.990/2001 (Estatuto PMBA), assinale a correta:',
+        options: {
+          A: 'Posto é o grau hierárquico do Oficial, conferido por ato do Governador do Estado e registrado em Carta Patente; Graduação é o grau hierárquico do Praça conferido pelo Comandante-Geral.',
+          B: 'Posto e Carta Patente são espécies de grau do Oficial.',
+          C: 'Posto e Graduação são do Oficial.',
+          D: 'Graduação é do Oficial e Posto é do Praça.',
+          E: 'Posto e Graduação são conferidos pelo Comandante-Geral.'
+        },
+        answer: 'A',
+        comment: 'Oficial = POSTO (ato do Governador, Carta Patente). Praça = GRADUAÇÃO (ato do Comandante-Geral).'
+      },
+      {
+        id: '2017-60', exam: 'PMBA 2017 - IBFC', num: 'Q60', subject: 'Dir. Penal',
+        q: 'A situação em que não se pune a tentativa quando, por ineficácia absoluta do meio ou por absoluta impropriedade do objeto, é impossível consumar-se o crime denomina-se:',
+        options: { A: 'Crime irreal.', B: 'Crime consumado.', C: 'Crime hediondo.', D: 'Crime impossível.', E: 'Crime famélico.' },
+        answer: 'D',
+        comment: 'Art. 17 do Código Penal: Crime impossível (também chamado de quase-crime).'
+      },
+      {
+        id: '2017-65', exam: 'PMBA 2017 - IBFC', num: 'Q65', subject: 'Igualdade Racial e de Gênero',
+        q: 'O órgão criado pela Lei Federal nº 12.288/2010 (Estatuto da Igualdade Racial) para articular políticas e serviços destinados a superar as desigualdades étnicas é o:',
+        options: { A: 'Senaprer.', B: 'Sinapir (Sistema Nacional de Promoção da Igualdade Racial).', C: 'Sinagir.', D: 'Sinatir.', E: 'Sincodir.' },
+        answer: 'B',
+        comment: 'O SINAPIR (art. 47 do Estatuto da Igualdade Racial) articula políticas públicas de igualdade racial.'
+      },
+      {
+        id: '2017-67', exam: 'PMBA 2017 - IBFC', num: 'Q67', subject: 'Igualdade Racial e de Gênero',
+        q: 'Na Lei Maria da Penha (11.340/2006), a destruição parcial ou total de objetos da mulher pelo agressor e qualquer conduta que configure calúnia, difamação ou injúria são, respectivamente:',
+        options: { A: 'Violência física e psicológica.', B: 'Violência moral e psicológica.', C: 'Violência psicológica e moral.', D: 'Violência moral e física.', E: 'Violência patrimonial e Violência moral.' },
+        answer: 'E',
+        comment: 'Art. 7º da Lei Maria da Penha: IV - patrimonial (bens/objetos/documentos); V - moral (calúnia, difamação ou injúria).'
+      },
+      {
+        id: '2017-77', exam: 'PMBA 2017 - IBFC', num: 'Q77', subject: 'Dir. Penal Militar',
+        q: 'Configura o crime de deserção (CPM) ausentar-se o militar, sem licença, da unidade em que serve ou do lugar em que deve permanecer, por mais de:',
+        options: { A: 'dez dias.', B: 'cinco dias.', C: 'dois dias.', D: 'oito dias.', E: 'quatro dias.' },
+        answer: 'D',
+        comment: 'Art. 187 do CPM: ausentar-se sem licença por MAIS DE OITO dias.'
+      },
+      {
+        id: '2017-78', exam: 'PMBA 2017 - IBFC', num: 'Q78', subject: 'Dir. Penal Militar',
+        q: 'Qual é a pena prevista no Código Penal Militar para o crime de abandono de posto (art. 195)?',
+        options: { A: 'Detenção, de 6 meses a 1 ano.', B: 'Reclusão, de 1 a 2 anos.', C: 'Reclusão, de 6 meses a 1 ano.', D: 'Reclusão, de 1 a 2 anos (diminuindo se oficial).', E: 'Detenção, de três meses a um ano.' },
+        answer: 'E',
+        comment: 'Art. 195 do CPM: pena de detenção, de três meses a um ano.'
+      }
+    ];
+
+    // =========================================================================
+    // EDITAL VERTICALIZADO (SAEB/05/2022 - PMBA)
+    // =========================================================================
+    const EDITAL_DATA = [
+      {
+        group: 'CONHECIMENTOS GERAIS',
+        subjects: [
+          { name: 'Língua Portuguesa', topics: [
+            { id: 'pt1', text: 'Compreensão e interpretação de textos', badge: 'cai muito' },
+            { id: 'pt2', text: 'Tipologia e gêneros textuais', badge: 'caiu pouco' },
+            { id: 'pt3', text: 'Ortografia oficial', badge: 'cai às vezes' },
+            { id: 'pt4', text: 'Acentuação gráfica', badge: 'caiu pouco' },
+            { id: 'pt5', text: 'Classes de palavras', badge: 'cai muito' },
+            { id: 'pt6', text: 'Uso do sinal indicativo de crase', badge: 'cai muito' },
+            { id: 'pt7', text: 'Sintaxe da oração e do período', badge: 'cai muito' },
+            { id: 'pt8', text: 'Pontuação', badge: 'cai muito' },
+            { id: 'pt9', text: 'Concordância nominal e verbal', badge: '' },
+            { id: 'pt10', text: 'Regência nominal e verbal', badge: 'caiu pouco' },
+            { id: 'pt11', text: 'Significação das palavras', badge: 'caiu pouco' }
+          ]},
+          { name: 'Matemática e Raciocínio Lógico', topics: [
+            { id: 'mt1', text: 'Conjuntos numéricos, PA e PG', badge: 'cai muito' },
+            { id: 'mt2', text: 'Álgebra, Polinômios e Equações', badge: 'cai às vezes' },
+            { id: 'mt3', text: 'Funções elementares (1º, 2º grau, exp., log.)', badge: '' },
+            { id: 'mt4', text: 'Sistemas lineares, Matrizes e Determinantes', badge: 'caiu pouco' },
+            { id: 'mt5', text: 'Análise Combinatória e Probabilidade', badge: 'cai muito' },
+            { id: 'mt6', text: 'Geometria Plana, Espacial e Analítica', badge: 'cai às vezes' },
+            { id: 'mt7', text: 'Trigonometria', badge: 'caiu pouco' }
+          ]},
+          { name: 'História do Brasil e da Bahia', topics: [
+            { id: 'hs1', text: 'Descobrimento do Brasil (1500)', badge: 'cai muito' },
+            { id: 'hs2', text: 'Brasil Colônia (Capitanias, Economia, Escravidão)', badge: 'cai muito' },
+            { id: 'hs3', text: 'Independência do Brasil (1822)', badge: 'caiu pouco' },
+            { id: 'hs4', text: 'Primeira República (Coronelismo, Coluna Prestes)', badge: 'cai muito' },
+            { id: 'hs5', text: 'Revolução de 1930 e Era Vargas (1930-1945)', badge: 'caiu pouco' },
+            { id: 'hs6', text: 'Presidentes do Brasil de 1964 à atualidade', badge: 'cai muito' },
+            { id: 'hs7', text: 'Revolta de Canudos', badge: 'cai muito' },
+            { id: 'hs8', text: 'Revolta dos Malês, Conjuração Baiana e Sabinada', badge: 'caiu pouco' }
+          ]},
+          { name: 'Geografia do Brasil e da Bahia', topics: [
+            { id: 'gg1', text: 'Relevo brasileiro', badge: 'cai muito' },
+            { id: 'gg2', text: 'Urbanização e contingente populacional', badge: 'cai muito' },
+            { id: 'gg3', text: 'Fontes de energia e matriz energética', badge: 'caiu pouco' },
+            { id: 'gg4', text: 'Problemas ambientais e Biomas', badge: 'cai muito' },
+            { id: 'gg5', text: 'Clima e mudanças climáticas', badge: 'cai muito' },
+            { id: 'gg6', text: 'Geografia da Bahia (física, econômica, social)', badge: 'cai muito' }
+          ]},
+          { name: 'Atualidades & Informática', topics: [
+            { id: 'at1', text: 'Globalização e efeitos sociais/econômicos', badge: 'cai muito' },
+            { id: 'at2', text: 'Multiculturalidade e Diversidade Cultural', badge: 'cai muito' },
+            { id: 'at3', text: 'Tecnologias de Informação e Comunicação (TICs)', badge: 'cai muito' },
+            { id: 'in1', text: 'Office / LibreOffice (Writer, Calc, Impress)', badge: 'cai muito' },
+            { id: 'in2', text: 'Windows 7/10 e Linux (comandos e pastas)', badge: 'caiu pouco' },
+            { id: 'in3', text: 'Atalhos de teclado, ícones e lixeira', badge: 'cai muito' },
+            { id: 'in4', text: 'Internet, Intranet, E-mail e Nuvem', badge: 'cai muito' }
+          ]}
+        ]
+      },
+      {
+        group: 'CONHECIMENTOS ESPECÍFICOS',
+        subjects: [
+          { name: 'Direito Constitucional', topics: [
+            { id: 'dc1', text: 'Princípios fundamentais (arts. 1º ao 4º)', badge: 'caiu pouco' },
+            { id: 'dc2', text: 'Direitos e garantias fundamentais (art. 5º)', badge: 'cai muito' },
+            { id: 'dc3', text: 'Administração Pública (art. 37)', badge: 'cai muito' },
+            { id: 'dc4', text: 'Segurança Pública (art. 144) e Militares Estaduais', badge: 'cai muito' },
+            { id: 'dc5', text: 'Constituição do Estado da Bahia', badge: 'cai muito' }
+          ]},
+          { name: 'Direitos Humanos', topics: [
+            { id: 'dh1', text: 'Declaração Universal dos Direitos Humanos (1948)', badge: 'cai muito' },
+            { id: 'dh2', text: 'Pacto de São José da Costa Rica (arts. 1º ao 32)', badge: 'cai muito' },
+            { id: 'dh3', text: 'PIDESC (arts. 1º ao 15)', badge: 'cai muito' },
+            { id: 'dh4', text: 'Declaração de Pequim (Mulheres)', badge: 'cai muito' }
+          ]},
+          { name: 'Direito Administrativo', topics: [
+            { id: 'da1', text: 'Princípios fundamentais da Administração Pública', badge: 'cai muito' },
+            { id: 'da2', text: 'Poderes administrativos e Poder de Polícia', badge: 'cai muito' },
+            { id: 'da3', text: 'Servidores: cargo, emprego e função', badge: 'caiu pouco' },
+            { id: 'da4', text: 'Estatuto dos Policiais Militares da Bahia (Lei 7.990/01)', badge: 'cai muito' }
+          ]},
+          { name: 'Direito Penal', topics: [
+            { id: 'dp1', text: 'Do crime: elementos, tentativa, crime impossível', badge: 'cai muito' },
+            { id: 'dp2', text: 'Excludentes de ilicitude e culpabilidade', badge: 'cai muito' },
+            { id: 'dp3', text: 'Crimes contra a vida, liberdade e patrimônio', badge: 'caiu pouco' },
+            { id: 'dp4', text: 'Crimes contra a dignidade sexual', badge: 'cai muito' },
+            { id: 'dp5', text: 'Corrupção ativa e passiva', badge: 'caiu pouco' },
+            { id: 'dp6', text: 'Lei de Tortura (Lei 9.455/97)', badge: 'cai muito' }
+          ]},
+          { name: 'Igualdade Racial e de Gênero', topics: [
+            { id: 'ir1', text: 'CF/88 (arts. 1º, 3º, 4º e 5º)', badge: 'cai muito' },
+            { id: 'ir2', text: 'Estatuto da Igualdade Racial (Lei 12.288/10)', badge: 'cai muito' },
+            { id: 'ir3', text: 'Lei Maria da Penha (Lei 11.340/06)', badge: 'cai muito' },
+            { id: 'ir4', text: 'Injúria Racial (art. 140 CP) e Lei 7.716/89', badge: 'cai muito' }
+          ]},
+          { name: 'Direito Penal Militar', topics: [
+            { id: 'pm1', text: 'Motim, revolta, conspiração e aliciação', badge: 'cai muito' },
+            { id: 'pm2', text: 'Violência contra superior e recusa de obediência', badge: 'cai muito' },
+            { id: 'pm3', text: 'Resistência mediante ameaça ou violência', badge: 'cai muito' },
+            { id: 'pm4', text: 'Deserção e abandono de posto', badge: 'cai muito' },
+            { id: 'pm5', text: 'Desacato, peculato, concussão e prevaricação', badge: 'cai muito' }
+          ]}
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 9 TEMAS OFICIAIS DE REDAÇÃO (2022, 2019, 2017)
+    // =========================================================================
+    const REDACAO_TEMAS = [
+      { year: 'PMBA 2022 (FCC)', title: 'Os desafios do SUS para garantir o acesso à saúde para todos os brasileiros', summary: 'Baseado na CF/88 e Lei 8.080/90, na abrangência de 75% de dependência exclusiva e 100% de uso direto/indireto (vacinas, Anvisa, Fiocruz, 95% dos transplantes).' },
+      { year: 'PMBA 2022 (FCC)', title: 'A evasão escolar e a violência no Brasil', summary: 'Pesquisa de Marcos Rolim apontou que 100% dos jovens entrevistados em medidas socioeducativas abandonaram a escola entre 11 e 12 anos. Principais motivos: trabalho (39,1%) e falta de interesse (29,2%).' },
+      { year: 'PMBA 2022 (FCC)', title: 'O excesso de trabalho da Justiça e a superlotação carcerária', summary: '40% dos mais de 600 mil presos ainda não foram julgados; déficit de 250 mil vagas; perfil majoritariamente negro (67,5%) e jovem (46,4%). Judiciário acumula quase 80 milhões de processos.' },
+      { year: 'PMBA 2019 (IBFC)', title: 'O excesso de imagens e sua relação com a realidade', summary: 'A mídia contemporânea transforma acontecimentos graves (guerras, tragédias) em espetáculos rápidos de consumo visual, simulacro e entretenimento.' },
+      { year: 'PMBA 2019 (IBFC)', title: 'A importância da arte na sociedade contemporânea', summary: 'O caráter universal da arte que humaniza e conecta tempos históricos distintos, apesar da contradição do mercado que universaliza a produção mas restringe o acesso.' },
+      { year: 'PMBA 2019 (IBFC)', title: 'O cuidado com o corpo e com a mente e sua relação com o trabalho', summary: 'O desafio de equilibrar trabalho, estudo, rotina doméstica e saúde física/mental (exercícios, alimentação saudável, psicoterapia e acompanhamento médico).' },
+      { year: 'PMBA 2017 (IBFC)', title: 'Efeitos das redes sociais na realidade', summary: 'O risco do excesso de exposição pessoal na internet (localização, rotina, viagens) em busca de popularidade, comprometendo a segurança patrimonial e pessoal.' },
+      { year: 'PMBA 2017 (IBFC)', title: 'Como inserir a cooperação nas relações sociais em um momento em que se valoriza tanto a competição?', summary: 'A busca pelo equilíbrio entre competitividade saudável/meritocrática e trabalho em equipe cooperativo nas organizações e na sociedade.' },
+      { year: 'PMBA 2017 (IBFC)', title: 'Os efeitos da violência urbana nas escolhas do sujeito contemporâneo', summary: 'Análise de como assaltos, homicídios e insegurança cotidiana moldam o comportamento, a mobilidade e as decisões das pessoas nas cidades brasileiras.' }
+    ];
+
+    // =========================================================================
+    // ESTADO & LOCALSTORAGE
+    // =========================================================================
+    const Q_KEY = 'pmba_questions_v1';
+    const E_KEY = 'pmba_edital_v1';
+    let userAnswers = {};
+    let editalProgress = {}; // { [topicId]: { estudei, rev1, rev2, rev3 } }
+    let viewMode = 'list';
+    let currentPage = 1;
+    const perPage = 10;
+    let focusIndex = 0;
+    let currentTab = 'questoes';
+
+    function loadState() {
+      try {
+        userAnswers = JSON.parse(localStorage.getItem(Q_KEY)) || {};
+        editalProgress = JSON.parse(localStorage.getItem(E_KEY)) || {};
+      } catch (e) {
+        userAnswers = {};
+        editalProgress = {};
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(Q_KEY, JSON.stringify(userAnswers));
+        localStorage.setItem(E_KEY, JSON.stringify(editalProgress));
+      } catch (e) {}
+    }
+
+    function isAnnulled(q) {
+      return q.answer === 'T' || q.answer === '*';
+    }
+
+    function getStats() {
+      let correct = 0, wrong = 0, annulled = 0;
+      const wrongIds = [];
+      QUESTIONS.forEach(q => {
+        const ans = userAnswers[q.id];
+        if (!ans) return;
+        if (isAnnulled(q)) {
+          annulled++;
+          correct++;
+        } else if (ans === q.answer) {
+          correct++;
+        } else {
+          wrong++;
+          wrongIds.push(q.id);
+        }
+      });
+      const answered = correct + wrong;
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      return { correct, wrong, annulled, answered, accuracy, wrongIds };
+    }
+
+    function updateScoreboard() {
+      const { correct, wrong, annulled, answered, accuracy } = getStats();
+      const total = QUESTIONS.length;
+      document.getElementById('score-total').textContent = `${answered}/${total}`;
+      document.getElementById('score-correct').textContent = correct;
+      document.getElementById('score-wrong').textContent = wrong;
+      document.getElementById('score-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('badge-errors').textContent = wrong;
+      document.getElementById('errors-count-hero').textContent = wrong;
+      document.getElementById('nav-q-count').textContent = total;
+
+      document.getElementById('bar-correct').style.width = `${((correct - annulled) / total) * 100}%`;
+      document.getElementById('bar-annulled').style.width = `${(annulled / total) * 100}%`;
+      document.getElementById('bar-wrong').style.width = `${(wrong / total) * 100}%`;
+    }
+
+    // =========================================================================
+    // FILTROS E RENDERIZAÇÃO DE QUESTÕES
+    // =========================================================================
+    function getFiltered() {
+      const exam = document.getElementById('filter-exam').value;
+      const subj = document.getElementById('filter-subject').value;
+      const status = document.getElementById('filter-status').value;
+
+      return QUESTIONS.filter(q => {
+        if (exam !== 'ALL' && q.exam !== exam) return false;
+        if (subj !== 'ALL' && q.subject !== subj) return false;
+        const ans = userAnswers[q.id];
+        if (status === 'UNANSWERED' && ans) return false;
+        if (status === 'CORRECT' && (!ans || (!isAnnulled(q) && ans !== q.answer))) return false;
+        if (status === 'WRONG' && (!ans || isAnnulled(q) || ans === q.answer)) return false;
+        return true;
+      });
+    }
+
+    function applyFilters() {
+      currentPage = 1;
+      focusIndex = 0;
+      renderQuestions();
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      const lBtn = document.getElementById('mode-list-btn');
+      const fBtn = document.getElementById('mode-focus-btn');
+      if (mode === 'list') {
+        lBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold bg-pm-gold text-pm-bg transition';
+        fBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+      } else {
+        fBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold bg-pm-gold text-pm-bg transition';
+        lBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+      }
+      renderQuestions();
+    }
+
+    function renderCard(q) {
+      const selected = userAnswers[q.id];
+      const answered = Boolean(selected);
+      const annul = isAnnulled(q);
+      const correct = answered && (annul || selected === q.answer);
+
+      let badge = `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">Não respondida</span>`;
+      if (answered) {
+        if (annul) {
+          badge = `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">★ ${q.answer === 'T' ? 'Atribuída a todos (T)' : 'Anulada (*)'}</span>`;
+        } else if (correct) {
+          badge = `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">✓ Acertou</span>`;
+        } else {
+          badge = `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40">✕ Errou • Gabarito: ${q.answer}</span>`;
+        }
+      }
+
+      const optsHtml = ['A', 'B', 'C', 'D', 'E'].map(letter => {
+        let cls = 'border-pm-border bg-pm-bg hover:bg-pm-cardHover hover:border-sky-500/60 text-slate-200 cursor-pointer';
+        let bCls = 'bg-slate-800 text-slate-300 border-slate-700';
+        let tag = '';
+
+        if (answered) {
+          if (annul) {
+            cls = letter === selected
+              ? 'border-amber-400/70 bg-amber-500/10 text-amber-100 cursor-default'
+              : 'border-pm-border bg-pm-bg/50 text-slate-400 cursor-default';
+            bCls = letter === selected ? 'bg-amber-500 text-pm-bg border-amber-500' : 'bg-slate-800 text-slate-500 border-slate-700';
+          } else if (letter === q.answer) {
+            cls = 'border-emerald-500 bg-emerald-500/15 text-emerald-100 cursor-default';
+            bCls = 'bg-emerald-500 text-white border-emerald-500';
+            tag = `<span class="ml-auto text-xs font-extrabold text-emerald-400 shrink-0">✓ Correta</span>`;
+          } else if (letter === selected && selected !== q.answer) {
+            cls = 'border-rose-500 bg-rose-500/15 text-rose-100 cursor-default';
+            bCls = 'bg-rose-500 text-white border-rose-500';
+            tag = `<span class="ml-auto text-xs font-extrabold text-rose-400 shrink-0">✕ Sua resposta</span>`;
+          } else {
+            cls = 'border-pm-border/60 bg-pm-bg/40 text-slate-500 cursor-default';
+            bCls = 'bg-slate-900 text-slate-600 border-slate-800';
+          }
+        }
+
+        const clickAttr = answered ? '' : `onclick="answerQ('${q.id}', '${letter}')"`;
+
+        return `
+          <button ${clickAttr} class="w-full text-left p-3 rounded-xl border transition flex items-start gap-3 ${cls}">
+            <span class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-black shrink-0 ${bCls}">${letter}</span>
+            <span class="text-xs sm:text-sm leading-relaxed flex-1">${q.options[letter]}</span>
+            ${tag}
+          </button>
+        `;
+      }).join('');
+
+      const commentBlock = `
+        <div id="comment-${q.id}" class="${answered ? '' : 'hidden'} mt-3 p-3.5 rounded-xl bg-pm-navy/90 border border-pm-border text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-pm-goldSoft">Gabarito Oficial: ${q.answer === 'T' ? 'T (Atribuída a todos)' : q.answer === '*' ? '* (Anulada)' : q.answer}</span>
+            ${answered ? `<button onclick="retryQ('${q.id}')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-sky-600 text-slate-200 transition">Refazer Questão</button>` : ''}
+          </div>
+          <p>${q.comment}</p>
+        </div>
+      `;
+
+      return `
+        <article class="bg-pm-card border border-pm-border rounded-2xl p-4 sm:p-5 shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-pm-border/70">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[11px] font-black px-2.5 py-0.5 rounded-md bg-pm-gold/15 text-pm-goldSoft border border-pm-gold/30">${q.exam}</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-white border border-slate-700">${q.num}</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/30">${q.subject}</span>
+            </div>
+            ${badge}
+          </div>
+
+          <p class="text-sm sm:text-[15px] font-medium text-white leading-relaxed whitespace-pre-line mb-4">${q.q}</p>
+
+          <div class="space-y-2">${optsHtml}</div>
+
+          <div class="mt-3 flex items-center justify-end">
+            <button onclick="toggleComment('${q.id}')" class="text-xs font-semibold text-sky-400 hover:text-sky-300 transition flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              Ver / Ocultar Gabarito e Comentário
+            </button>
+          </div>
+          ${commentBlock}
+        </article>
+      `;
+    }
+
+    function toggleComment(id) {
+      const el = document.getElementById(`comment-${id}`);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function renderQuestions() {
+      const filtered = getFiltered();
+      document.getElementById('filtered-count').textContent = filtered.length;
+      const container = document.getElementById('questions-container');
+      const pag = document.getElementById('pagination-bar');
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-pm-card border border-pm-border rounded-2xl p-10 text-center text-slate-400">Nenhuma questão encontrada para os filtros selecionados.</div>`;
+        pag.innerHTML = '';
+        return;
+      }
+
+      if (viewMode === 'focus') {
+        if (focusIndex >= filtered.length) focusIndex = 0;
+        container.innerHTML = renderCard(filtered[focusIndex]);
+        pag.innerHTML = `
+          <button onclick="prevFocus()" ${focusIndex === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 text-white disabled:opacity-40 transition">&larr; Anterior</button>
+          <span class="text-xs sm:text-sm font-bold text-pm-goldSoft">Questão ${focusIndex + 1} de ${filtered.length}</span>
+          <button onclick="nextFocus(${filtered.length})" ${focusIndex >= filtered.length - 1 ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-pm-gold text-pm-bg hover:bg-amber-400 disabled:opacity-40 transition">Próxima &rarr;</button>
+        `;
+      } else {
+        const totalPages = Math.ceil(filtered.length / perPage);
+        if (currentPage > totalPages) currentPage = totalPages;
+        const start = (currentPage - 1) * perPage;
+        container.innerHTML = filtered.slice(start, start + perPage).map(renderCard).join('');
+        pag.innerHTML = `
+          <button onclick="goPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 text-white disabled:opacity-40 transition">&larr; Anterior</button>
+          <span class="text-xs sm:text-sm font-bold text-slate-300">Página <strong class="text-pm-goldSoft">${currentPage}</strong> de <strong class="text-white">${totalPages}</strong></span>
+          <button onclick="goPage(${currentPage + 1})" ${currentPage >= totalPages ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-pm-gold text-pm-bg hover:bg-amber-400 disabled:opacity-40 transition">Próxima &rarr;</button>
+        `;
+      }
+    }
+
+    function goPage(p) { currentPage = p; renderQuestions(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function prevFocus() { if (focusIndex > 0) { focusIndex--; renderQuestions(); } }
+    function nextFocus(max) { if (focusIndex < max - 1) { focusIndex++; renderQuestions(); } }
+
+    function answerQ(id, letter) {
+      userAnswers[id] = letter;
+      saveState();
+      updateScoreboard();
+      renderQuestions();
+      if (currentTab === 'erros') renderErrors();
+    }
+
+    function retryQ(id) {
+      delete userAnswers[id];
+      saveState();
+      updateScoreboard();
+      renderQuestions();
+      if (currentTab === 'erros') renderErrors();
+    }
+
+    // =========================================================================
+    // REVISAR ERROS & GRÁFICO POR DISCIPLINA
+    // =========================================================================
+    function renderErrors() {
+      const { wrongIds } = getStats();
+      const chartGrid = document.getElementById('subject-chart-grid');
+      const subjects = [...new Set(QUESTIONS.map(q => q.subject))];
+
+      chartGrid.innerHTML = subjects.map(subj => {
+        const qs = QUESTIONS.filter(q => q.subject === subj);
+        let c = 0, w = 0;
+        qs.forEach(q => {
+          const ans = userAnswers[q.id];
+          if (!ans) return;
+          if (isAnnulled(q) || ans === q.answer) c++;
+          else w++;
+        });
+        const totalAns = c + w;
+        const pct = totalAns > 0 ? Math.round((c / totalAns) * 100) : 0;
+        let barCls = 'bg-slate-600';
+        if (totalAns > 0) barCls = pct >= 70 ? 'bg-emerald-500' : pct >= 50 ? 'bg-amber-500' : 'bg-rose-500';
+
+        return `
+          <div class="p-3.5 rounded-xl bg-pm-bg border border-pm-border">
+            <div class="flex items-center justify-between text-xs font-bold text-white mb-1.5">
+              <span class="truncate pr-2">${subj}</span>
+              <span class="shrink-0">${totalAns > 0 ? pct + '%' : '—'}</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div class="${barCls} h-full transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-400 mt-1.5">
+              <span class="text-emerald-400">Acertos: ${c}</span>
+              <span class="${w > 0 ? 'text-rose-400 font-bold' : ''}">Erros: ${w}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const listEl = document.getElementById('errors-list-container');
+      if (wrongIds.length === 0) {
+        listEl.innerHTML = `<div class="bg-pm-card border border-pm-border rounded-2xl p-10 text-center text-slate-400 font-medium">Nenhum erro pendente para revisar. Excelente trabalho!</div>`;
+        return;
+      }
+      listEl.innerHTML = QUESTIONS.filter(q => wrongIds.includes(q.id)).map(renderCard).join('');
+    }
+
+    // =========================================================================
+    // EDITAL VERTICALIZADO
+    // =========================================================================
+    function toggleEdital(topicId, field) {
+      if (!editalProgress[topicId]) {
+        editalProgress[topicId] = { estudei: false, rev1: false, rev2: false, rev3: false };
+      }
+      editalProgress[topicId][field] = !editalProgress[topicId][field];
+      saveState();
+      renderEdital();
+    }
+
+    function renderEdital() {
+      let totalChecks = 0, doneChecks = 0;
+      const container = document.getElementById('edital-container');
+
+      const html = EDITAL_DATA.map(group => {
+        const subHtml = group.subjects.map(subj => {
+          const rows = subj.topics.map(t => {
+            const p = editalProgress[t.id] || {};
+            ['estudei', 'rev1', 'rev2', 'rev3'].forEach(k => { totalChecks++; if (p[k]) doneChecks++; });
+
+            let badgeHtml = '';
+            if (t.badge === 'cai muito') badgeHtml = `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 whitespace-nowrap">cai muito</span>`;
+            else if (t.badge === 'cai às vezes') badgeHtml = `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 whitespace-nowrap">cai às vezes</span>`;
+            else if (t.badge === 'caiu pouco') badgeHtml = `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30 whitespace-nowrap">caiu pouco</span>`;
+
+            const chk = (field, label) => `
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-[11px] font-semibold ${p[field] ? 'text-emerald-400' : 'text-slate-400'}">
+                <input type="checkbox" ${p[field] ? 'checked' : ''} onchange="toggleEdital('${t.id}', '${field}')" class="w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+                <span>${label}</span>
+              </label>
+            `;
+
+            return `
+              <div class="p-3 rounded-xl bg-pm-bg border border-pm-border/80 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-xs sm:text-sm font-medium text-slate-100">${t.text}</span>
+                  ${badgeHtml}
+                </div>
+                <div class="flex items-center gap-3 sm:gap-4 shrink-0 flex-wrap">
+                  ${chk('estudei', 'Estudei')}
+                  ${chk('rev1', 'Rev. 24h')}
+                  ${chk('rev2', 'Rev. 7d')}
+                  ${chk('rev3', 'Rev. 30d')}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="bg-pm-card border border-pm-border rounded-2xl p-4 sm:p-5 space-y-2.5">
+              <h4 class="text-sm font-extrabold text-pm-goldSoft pb-2 border-b border-pm-border/70">${subj.name}</h4>
+              <div class="space-y-2">${rows}</div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="space-y-3">
+            <h3 class="text-xs font-black uppercase tracking-widest text-sky-400 px-1">${group.group}</h3>
+            ${subHtml}
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = html;
+      const pct = totalChecks > 0 ? Math.round((doneChecks / totalChecks) * 100) : 0;
+      document.getElementById('edital-pct').textContent = `${pct}%`;
+      document.getElementById('edital-progress-bar').style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // REDAÇÃO
+    // =========================================================================
+    function renderRedacao() {
+      const container = document.getElementById('redacao-container');
+      container.innerHTML = REDACAO_TEMAS.map((t, i) => `
+        <article class="bg-pm-card border border-pm-border rounded-2xl p-5 flex flex-col justify-between hover:border-pm-gold/50 transition">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-pm-gold/15 text-pm-goldSoft border border-pm-gold/30">${t.year} • Tema ${i + 1}</span>
+            <h4 class="text-base font-extrabold text-white mt-3 leading-snug">${t.title}</h4>
+            <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">${t.summary}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // =========================================================================
+    // ABAS & RESET
+    // =========================================================================
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`pane-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-pm-gold', 'text-pm-bg', 'shadow-sm');
+        btn.classList.add('text-slate-300', 'hover:text-white', 'hover:bg-white/5');
+      });
+      const active = document.getElementById(`tab-btn-${tab}`);
+      active.classList.remove('text-slate-300', 'hover:text-white', 'hover:bg-white/5');
+      active.classList.add('bg-pm-gold', 'text-pm-bg', 'shadow-sm');
+
+      if (tab === 'erros') renderErrors();
+      if (tab === 'edital') renderEdital();
+    }
+
+    function openResetModal() {
+      const m = document.getElementById('reset-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const m = document.getElementById('reset-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function confirmReset() {
+      userAnswers = {};
+      saveState();
+      updateScoreboard();
+      renderQuestions();
+      if (currentTab === 'erros') renderErrors();
+      closeResetModal();
+    }
+
+    // Inicialização
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateScoreboard();
+      renderQuestions();
+      renderEdital();
+      renderRedacao();
+    });
+  </script>
+</body>
+</html>
